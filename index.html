@@ -1,0 +1,1590 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd93d">
+<meta name="description" content="대구 동성로 스파크랜드 — 오늘 1분 코스·33기종 필터·최저가/주차 계산">
+<title>스파크랜드 · 3초 안내</title>
+<style>
+  :root{
+    --sun:#ffd93d; --sun-d:#ffb703;
+    --coral:#ff6f91; --coral-d:#ff4d7a;
+    --sky:#6ec6ff; --sky-d:#3aa8f0;
+    --mint:#57e0c0; --mint-d:#16c2a0;
+    --lilac:#b39dff; --lilac-d:#8a6dff;
+    --ink:#3a2f4d; --ink2:#5a4e70; --muted:#9a90ae; --line:#efe6f5;
+    --cream:#fffaf2;
+    --sh:0 10px 24px rgba(122,88,160,.13);
+    --sh2:0 14px 30px rgba(122,88,160,.18);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Helvetica Neue",Arial,system-ui,sans-serif;
+    font-size:15px;line-height:1.5;
+    display:flex;align-items:center;justify-content:center;padding:24px 0;
+    -webkit-font-smoothing:antialiased;
+    background:
+      radial-gradient(80% 50% at 15% 0%, #d8ecff 0%, rgba(216,236,255,0) 60%),
+      radial-gradient(70% 50% at 85% 20%, #ffe0ee 0%, rgba(255,224,238,0) 60%),
+      radial-gradient(60% 40% at 50% 100%, #fff0cf 0%, rgba(255,240,207,0) 65%),
+      #fdf7ff;
+  }
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  input{font-family:inherit}
+
+  /* ---------- phone ---------- */
+  .phone{
+    position:relative;width:420px;height:min(880px, calc(100vh - 48px));
+    border-radius:42px;overflow:hidden;
+    background:linear-gradient(180deg,#e9f6ff 0%,#fdf1f8 38%,#fff8ec 100%);
+    box-shadow:0 34px 70px rgba(96,64,140,.26), 0 0 0 8px #fff, 0 0 0 10px #f0e7fb;
+    display:flex;flex-direction:column;
+  }
+  .app{position:relative;display:flex;flex-direction:column;height:100%;min-height:0}
+
+  /* background decorations */
+  .bgart{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .bgart .cl{position:absolute;animation:drift 9s ease-in-out infinite}
+  .bgart .st{position:absolute;animation:twinkle 3.2s ease-in-out infinite}
+  .bgart .cl.a{top:64px;left:-14px;opacity:.75}
+  .bgart .cl.b{top:150px;right:-20px;animation-delay:1.4s;opacity:.6}
+  .bgart .cl.c{top:300px;left:8px;animation-delay:2.6s;opacity:.5}
+  .bgart .st.a{top:120px;right:44px}
+  .bgart .st.b{top:250px;left:34px;animation-delay:.9s}
+  .bgart .st.c{top:420px;right:28px;animation-delay:1.8s}
+
+  /* ---------- view / tabs ---------- */
+  .view{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;position:relative;z-index:1}
+  .view::-webkit-scrollbar{display:none}
+  .tab{display:none;padding:0 16px 26px}
+  .tab.on{display:block;animation:pop .26s cubic-bezier(.22,1.4,.4,1)}
+  @keyframes pop{from{opacity:0;transform:scale(.975) translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* ---------- status card ---------- */
+  .status{
+    position:relative;margin:calc(12px + env(safe-area-inset-top)) 0 0;
+    background:linear-gradient(150deg,#fff8fb 0%,#fffdf6 100%);
+    border:2px solid #fff;border-radius:26px;
+    padding:14px 14px 13px;box-shadow:var(--sh);overflow:hidden;
+  }
+  .status .art{position:absolute;right:-8px;top:-4px;width:104px;height:auto;pointer-events:none}
+  .st-row{display:flex;align-items:center;gap:7px;position:relative;z-index:2;padding-right:96px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--mint-d);box-shadow:0 0 0 4px rgba(22,194,160,.16);flex:none;animation:bob 2.4s ease-in-out infinite}
+  .st-row b{font-size:14.5px;letter-spacing:-.4px;font-weight:900;color:var(--ink)}
+  .st-badge{margin-left:auto;font-size:10px;font-weight:900;padding:4px 9px;border-radius:999px;background:#e9fbf5;color:#0d9b7d;border:1px solid #bff0e3;flex:none;white-space:nowrap}
+  .st-badge.closed{background:#fff0f4;color:#e0457a;border-color:#ffd2e0}
+  .st-sub{position:relative;z-index:2;margin-top:7px;font-size:10.5px;color:#9a8fae;font-weight:800;letter-spacing:-.2px;line-height:1.45;padding-right:66px}
+  .st-sub b{color:#7a68a8}
+
+  /* ---------- big squishy buttons ---------- */
+  .bigs{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+  .bigs .big{
+    position:relative;display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    border-radius:24px;padding:13px 13px;border:2px solid #fff;
+    transition:transform .14s cubic-bezier(.3,1.5,.5,1), box-shadow .14s;
+    overflow:hidden;
+  }
+  .bigs .big:active{transform:scale(.965)}
+  .bigs .big .ic{width:50px;height:50px;flex:none;display:grid;place-items:center;border-radius:18px;background:#fff;box-shadow:0 6px 14px rgba(120,90,150,.12)}
+  .bigs .big .ic svg{width:34px;height:34px;display:block}
+  .bigs .big .tx{min-width:0;flex:1;position:relative;z-index:2}
+  .bigs .big .tx b{display:block;font-size:15px;font-weight:900;letter-spacing:-.6px;color:var(--ink)}
+  .bigs .big .tx small{display:block;font-size:11px;color:#8a7fa0;font-weight:800;margin-top:2px;letter-spacing:-.2px;line-height:1.4}
+  .bigs .big .chev{font-size:19px;font-weight:900;color:rgba(58,47,77,.22);flex:none;margin-right:2px}
+  .bigs .big.p1{background:linear-gradient(120deg,#fff0f6 0%,#ffe3ef 60%,#ffe9d9 100%);box-shadow:0 10px 22px rgba(255,111,145,.20)}
+  .bigs .big.p2{background:linear-gradient(120deg,#eef4ff 0%,#e3edff 60%,#e8f9ff 100%);box-shadow:0 10px 22px rgba(110,198,255,.24)}
+  .bigs .big.p3{background:linear-gradient(120deg,#fff9e3 0%,#fff2cf 60%,#e9fbf3 100%);box-shadow:0 10px 22px rgba(255,183,3,.20)}
+  .spark{position:absolute;right:14px;top:10px;opacity:.5;animation:twinkle 2.6s ease-in-out infinite}
+
+  /* ---------- banner ---------- */
+  .banner{
+    position:relative;display:block;width:100%;text-align:left;margin-top:12px;
+    border-radius:24px;padding:14px 15px;overflow:hidden;border:2px solid rgba(255,255,255,.6);
+    background:linear-gradient(120deg,#7b5cff 0%,#9a6bff 45%,#ff7aa8 100%);
+    color:#fff;box-shadow:0 14px 28px rgba(123,92,255,.32);
+  }
+  .banner:active{transform:scale(.98)}
+  .banner .art{position:absolute;right:-8px;bottom:-18px;opacity:.28;pointer-events:none}
+  .banner .l1{position:relative;display:block;font-size:11.5px;font-weight:800;opacity:.92;letter-spacing:-.2px}
+  .banner .l2{position:relative;display:block;font-size:14px;font-weight:900;margin-top:4px;letter-spacing:-.5px;line-height:1.4}
+  .banner .l2 em{font-style:normal;background:var(--sun);color:#6a4600;border-radius:8px;padding:1px 6px;white-space:nowrap}
+  .banner .shine{position:absolute;left:-40%;top:0;width:55%;height:100%;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16),rgba(255,255,255,0));animation:shine 6.5s ease-in-out infinite}
+  @keyframes shine{0%,60%{left:-45%}100%{left:120%}}
+
+  /* ---------- chat ---------- */
+  .chat{margin-top:12px;background:#fff;border:2px solid #fff;border-radius:26px;box-shadow:var(--sh);overflow:hidden}
+  .chat-head{display:flex;align-items:center;gap:8px;padding:12px 14px;background:linear-gradient(120deg,#f4f0ff,#fff6fb)}
+  .chat-head .av{width:32px;height:32px;flex:none;animation:bob 3.4s ease-in-out infinite}
+  .chat-head b{font-size:13.5px;font-weight:900;letter-spacing:-.4px}
+  .chat-head small{margin-left:auto;font-size:9.5px;color:#9a8fae;font-weight:900;background:#fff;border-radius:999px;padding:4px 9px;border:1px solid #efe6f5}
+  .chat-body{padding:12px 14px 14px}
+  .msg{font-size:12.5px;line-height:1.62;letter-spacing:-.2px;color:var(--ink2);white-space:pre-line;word-break:break-word}
+  .msg.bot{background:#f6f2ff;border-radius:6px 16px 16px 16px;padding:10px 12px;color:#4d4270;animation:fade .2s ease}
+  .msg.me{background:linear-gradient(135deg,#ffe0ea,#ffd0e0);border-radius:16px 6px 16px 16px;padding:9px 12px;color:#a3214c;font-weight:800;margin-left:auto;max-width:84%;width:fit-content;animation:fade .2s ease}
+  .chatlog{margin-top:9px;max-height:56vh;overflow-y:auto;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
+  .chatlog:empty{display:none}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .chip{border:1.5px solid #ffd9e6;background:#fff6fa;color:#c02a5e;border-radius:999px;padding:7px 11px;font-size:11px;font-weight:900;letter-spacing:-.3px;transition:transform .1s}
+  .chip:active{transform:scale(.93)}
+  .chip:nth-child(2){border-color:#d9e7ff;background:#f4f9ff;color:#2e6fb8}
+  .chip:nth-child(3){border-color:#ffe7b0;background:#fffaf0;color:#a06a00}
+  .ask{display:flex;gap:7px;margin-top:10px}
+  .ask input{flex:1;min-width:0;border:1.5px solid #efe6f5;background:#fbf8ff;border-radius:16px;padding:11px 13px;font-size:12.5px;outline:none;color:var(--ink);letter-spacing:-.2px}
+  .ask input:focus{border-color:var(--lilac);background:#fff}
+  .ask button{width:44px;border-radius:16px;background:linear-gradient(140deg,#b39dff,#8a6dff);color:#fff;font-size:17px;font-weight:900;box-shadow:0 7px 16px rgba(138,109,255,.4);flex:none}
+
+  /* ---------- tabbar ---------- */
+  .tabbar{
+    position:relative;z-index:3;flex:none;display:flex;gap:4px;margin:0 12px calc(10px + env(safe-area-inset-bottom));
+    padding:7px;background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:24px;
+    box-shadow:0 -2px 20px rgba(122,88,160,.14);backdrop-filter:blur(10px);
+  }
+  .tabbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 7px;border-radius:18px;color:#a99fbd;font-size:10.5px;font-weight:900;letter-spacing:-.3px;transition:background .18s,color .18s,transform .18s}
+  .tabbtn .ic{font-size:18px;line-height:1;filter:grayscale(.6);opacity:.7;transition:transform .2s}
+  .tabbtn.on{color:#7b4bd6;background:linear-gradient(180deg,#f3ecff,#e9e0ff);transform:translateY(-1px)}
+  .tabbtn.on .ic{filter:none;opacity:1;animation:bob 2.6s ease-in-out infinite}
+
+  /* ---------- page heads ---------- */
+  .pageHead{margin:calc(14px + env(safe-area-inset-top)) 0 12px}
+  .pageHead h1{margin:0;font-size:22px;letter-spacing:-1px;font-weight:900;color:var(--ink)}
+  .pageHead p{margin:4px 0 0;font-size:11.5px;color:#9a8fae;font-weight:800;letter-spacing:-.2px}
+
+  /* ---------- floors ---------- */
+  .segs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .segs::-webkit-scrollbar{display:none}
+  .seg{white-space:nowrap;border:2px solid #fff;background:#fff;border-radius:999px;padding:8px 12px;font-size:11px;font-weight:900;color:#8e83a6;letter-spacing:-.3px;box-shadow:0 5px 12px rgba(122,88,160,.10)}
+  .seg.hot{background:linear-gradient(135deg,#9a6bff,#ff7aa8);color:#fff;box-shadow:0 8px 18px rgba(154,107,255,.35)}
+
+  .group{border-radius:24px;background:#fff;border:2px solid #fff;box-shadow:var(--sh);margin-bottom:11px;overflow:hidden}
+  .group.hot{box-shadow:0 14px 30px rgba(154,107,255,.22)}
+  .ghead{display:flex;align-items:center;gap:8px;padding:13px 14px;width:100%;text-align:left;background:#fff}
+  .group.hot .ghead{background:linear-gradient(120deg,#f6f0ff,#fff3f8)}
+  .ghead .ge{font-size:17px;flex:none}
+  .ghead .gn{font-size:11px;font-weight:900;letter-spacing:-.2px;color:#a294c0;white-space:nowrap}
+  .ghead .gt{font-size:14px;font-weight:900;letter-spacing:-.5px;color:var(--ink)}
+  .ghead .pill{margin-left:auto;font-size:9.5px;font-weight:900;padding:4px 8px;border-radius:999px;background:#fff3d9;color:#a06a00;border:1px solid #ffe7b0;white-space:nowrap}
+  .group.hot .ghead .pill{background:linear-gradient(135deg,#ff6f91,#ff9a6f);color:#fff;border-color:transparent}
+  .ghead .arw{font-size:11px;color:#c9bfd8;margin-left:6px;transition:transform .2s}
+  .group.open .ghead .arw{transform:rotate(180deg)}
+  .gbody{display:none;padding:0 12px 12px}
+  .group.open .gbody{display:block;animation:fade .18s ease}
+
+  .frow{display:flex;gap:10px;padding:10px 0;border-top:1px dashed #f2ecfa}
+  .frow:first-child{border-top:0}
+  .fnum{width:44px;flex:none;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .fnum b{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-size:12.5px;font-weight:900;letter-spacing:-.4px;background:#f7f3ff;color:#6b53a8}
+  .group.hot .fnum b{background:linear-gradient(150deg,#9a6bff,#ff7aa8);color:#fff;box-shadow:0 5px 12px rgba(154,107,255,.3)}
+  .fnum small{font-size:8.5px;font-weight:900;color:#c0b6d2;letter-spacing:-.2px}
+  .fmain{min-width:0;flex:1}
+  .fmain h4{margin:0 0 5px;font-size:12.5px;font-weight:900;letter-spacing:-.4px;color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:4px}
+  .tag{font-size:10px;font-weight:800;letter-spacing:-.3px;background:#f8f5ff;border:1px solid #efe7fb;color:#7a6d94;border-radius:8px;padding:3px 7px}
+  .tag.ride{background:#fff2f7;border-color:#ffdcea;color:#c02a5e}
+  .tag.fac{background:#eefcf7;border-color:#cdf3e6;color:#0d9b7d}
+
+  .callout{margin:2px 0 14px;border-radius:22px;padding:14px 15px;background:linear-gradient(120deg,#fff7e2,#fff1f7);border:2px dashed #ffd9a8;font-size:11.5px;color:#8a5c00;font-weight:800;line-height:1.6;letter-spacing:-.2px}
+  .callout b{color:#d8482a}
+
+  /* ---------- price ---------- */
+  .pcard{background:#fff;border:2px solid #fff;border-radius:24px;box-shadow:var(--sh);padding:14px;margin-bottom:11px}
+  .pcard h3{margin:0 0 3px;font-size:14.5px;font-weight:900;letter-spacing:-.5px}
+  .pcard .sub{margin:0 0 10px;font-size:11px;color:#9a8fae;font-weight:800;letter-spacing:-.2px;line-height:1.5}
+
+  .prow{display:flex;align-items:center;gap:9px;padding:11px;border-radius:16px;border:1.5px solid #f3ecfa;background:#fdfaff;margin-top:7px;position:relative}
+  .prow .pl{min-width:0;flex:1}
+  .prow .pl b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.3px}
+  .prow .pl small{display:block;font-size:10px;color:#9a8fae;font-weight:800;margin-top:1px;letter-spacing:-.2px}
+  .prow .pv{text-align:right;flex:none}
+  .prow .pv b{display:block;font-size:16px;font-weight:900;letter-spacing:-.6px;color:#4a3d63}
+  .prow .pv small{display:block;font-size:9.5px;color:#bdb2cc;font-weight:800;text-decoration:line-through}
+  .prow.best{background:linear-gradient(135deg,#fff6e0,#fff1f6);border-color:#ffd88a;box-shadow:0 8px 18px rgba(255,183,3,.18)}
+  .prow.best .pv b{color:#d8482a}
+  .prow .flag{position:absolute;top:-9px;right:10px;font-size:9px;font-weight:900;padding:3px 8px;border-radius:999px;background:linear-gradient(135deg,#ff6f91,#ff9a6f);color:#fff;letter-spacing:-.2px}
+  .prow .flag.gray{background:#a99fbd}
+  .prow .flag.blue{background:linear-gradient(135deg,#6ec6ff,#3aa8f0)}
+
+  .evt{border-radius:20px;padding:13px 14px;border:1.5px solid #ffe7b0;background:linear-gradient(120deg,#fff9e8,#fffdf7);position:relative;overflow:hidden}
+  .evt+.evt{margin-top:8px}
+  .evt .tag2{display:inline-block;font-size:9px;font-weight:900;padding:3px 8px;border-radius:8px;background:linear-gradient(135deg,#ff6f91,#ff9a6f);color:#fff;margin-bottom:5px}
+  .evt .tag2.blue{background:linear-gradient(135deg,#6ec6ff,#3aa8f0)}
+  .evt b.t{display:block;font-size:13px;font-weight:900;letter-spacing:-.4px}
+  .evt p{margin:5px 0 0;font-size:11px;line-height:1.65;color:#7a6a4d;font-weight:800;letter-spacing:-.2px}
+  .evt ul{margin:6px 0 0;padding-left:15px;font-size:11px;line-height:1.65;color:#7a6a4d;font-weight:800}
+  .evt li{margin:2px 0}
+
+  .amts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}
+  .amts .afield{min-width:0}
+  .amts label{display:block;font-size:10px;font-weight:900;color:#8e83a6;letter-spacing:-.2px;margin-bottom:5px}
+  .amts label span{display:block;font-size:8.5px;color:#b3a9c6;font-weight:800;margin-top:1px}
+  .amts .numbox{padding:8px 10px}
+  .amts .numbox input{font-size:13.5px}
+  .amts .quick{margin-top:5px}
+  .amts .qb{padding:5px 7px;font-size:9px}
+  .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:4px}
+  .sitem{border:1.5px solid #f3ecfa;background:#fdfaff;border-radius:14px;padding:9px 10px}
+  .sitem b{display:block;font-size:11.5px;font-weight:900;letter-spacing:-.3px}
+  .sitem small{display:block;font-size:9.5px;color:#9a8fae;font-weight:800;margin-top:2px}
+  .sitem span{display:block;font-size:12.5px;font-weight:900;color:#4a3d63;margin-top:3px;letter-spacing:-.3px}
+
+  .note{margin-top:10px;font-size:10.5px;line-height:1.7;color:#9489aa;font-weight:800;letter-spacing:-.2px}
+  .note b{color:#6f6288}
+  .contact{display:flex;gap:7px;margin-top:10px}
+  .contact a{flex:1;text-align:center;font-size:11px;font-weight:900;padding:11px 6px;border-radius:15px;border:1.5px solid #efe6f5;background:#fff;color:#5a4e70;text-decoration:none;letter-spacing:-.3px}
+  .contact .primary{background:linear-gradient(135deg,#ffd93d,#ffb703);color:#6a4600;border-color:transparent;box-shadow:0 7px 16px rgba(255,183,3,.32)}
+
+  /* ---------- sheet ---------- */
+  .sheetwrap{position:absolute;inset:0;z-index:60;display:none}
+  .sheetwrap.on{display:block}
+  .backdrop{position:absolute;inset:0;background:rgba(48,30,70,.44);opacity:0;transition:opacity .22s}
+  .sheetwrap.on .backdrop{opacity:1}
+  .sheet{
+    position:absolute;left:0;right:0;bottom:0;max-height:91%;background:linear-gradient(180deg,#fffdf9,#fffaff);
+    border-radius:30px 30px 0 0;box-shadow:0 -16px 44px rgba(60,30,90,.28);
+    display:flex;flex-direction:column;transform:translateY(102%);transition:transform .3s cubic-bezier(.22,1,.36,1);
+  }
+  .sheetwrap.on .sheet{transform:none}
+  .shandle{width:42px;height:5px;border-radius:999px;background:#e9dff7;margin:9px auto 0;flex:none}
+  .shead{display:flex;align-items:center;gap:10px;padding:10px 16px;flex:none}
+  .shead h3{margin:0;font-size:15px;font-weight:900;letter-spacing:-.6px}
+  .shead .cls{margin-left:auto;width:32px;height:32px;border-radius:12px;background:#f4eefc;color:#9a8fae;font-size:14px;font-weight:900;display:grid;place-items:center;flex:none}
+  .sbody{overflow-y:auto;padding:2px 16px calc(22px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+  .lead{margin:0 0 11px;font-size:11.5px;line-height:1.65;color:#9489aa;font-weight:800;letter-spacing:-.2px}
+  .lead b{color:#6b53a8}
+
+  /* segmented */
+  .tabsline{display:flex;gap:5px;padding:4px;background:#f4eefc;border-radius:16px;margin-bottom:12px}
+  .tl{flex:1;padding:9px 4px;border-radius:12px;font-size:11px;font-weight:900;color:#8e83a6;letter-spacing:-.3px;white-space:nowrap}
+  .tl.on{background:#fff;color:#7b4bd6;box-shadow:0 4px 10px rgba(122,88,160,.14)}
+
+  /* ride filter */
+  .frowc{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+  .fb{border:1.5px solid #efe6f5;background:#fff;border-radius:999px;padding:7px 11px;font-size:10.5px;font-weight:900;color:#8e83a6;letter-spacing:-.3px}
+  .fb.on{background:linear-gradient(135deg,#9a6bff,#ff7aa8);color:#fff;border-color:transparent;box-shadow:0 6px 14px rgba(154,107,255,.3)}
+  .flabel{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;color:#a294c0;letter-spacing:-.2px;margin:2px 0 6px}
+  .flabel b{margin-left:auto;color:#7b4bd6}
+  .hsl{padding:10px 12px;background:#fff;border:1.5px solid #efe6f5;border-radius:14px;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .hsl input[type=range]{flex:1;-webkit-appearance:none;height:5px;border-radius:999px;background:linear-gradient(90deg,#b39dff,#ff7aa8);outline:none}
+  .hsl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid #8a6dff;box-shadow:0 3px 8px rgba(138,109,255,.4)}
+  .hsl .val{font-size:10.5px;font-weight:900;color:#9a8fae;white-space:nowrap}
+  .hsl .val b{font-size:15px;color:#c02a5e;letter-spacing:-.4px}
+
+  .rsum{display:flex;align-items:center;gap:8px;margin:4px 0 9px;font-size:11px;font-weight:900;color:#6b53a8;letter-spacing:-.2px}
+  .rsum .n{font-size:17px;color:#c02a5e}
+  .rsum .reset{margin-left:auto;font-size:10px;font-weight:900;color:#9a8fae;background:#f6f2ff;border-radius:999px;padding:5px 10px}
+
+  .rgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .rc{border:1.5px solid #f2ecfa;background:#fff;border-radius:16px;padding:10px 10px 9px;box-shadow:0 4px 10px rgba(122,88,160,.06);animation:fade .2s ease}
+  .rc .rct{display:flex;align-items:flex-start;gap:4px}
+  .rc .rct b{font-size:11.5px;font-weight:900;letter-spacing:-.4px;line-height:1.3;flex:1;min-width:0}
+  .rc .io{font-size:8px;font-weight:900;padding:2px 5px;border-radius:6px;flex:none;margin-top:1px}
+  .rc .io.out{background:#fff3d9;color:#a06a00}
+  .rc .io.in{background:#eef2ff;color:#3f5fc0}
+  .rc .rcm{margin-top:5px;font-size:9.5px;color:#9a8fae;font-weight:800;letter-spacing:-.2px;line-height:1.45}
+  .rc .rcb{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+  .rc .b{font-size:8.5px;font-weight:900;padding:2px 6px;border-radius:5px;background:#f6f2ff;color:#8a6dff;letter-spacing:-.2px}
+  .rc .b.thrill{background:#ffeef4;color:#e0457a}
+  .rc .b.guard{background:#fff6e0;color:#a06a00}
+  .rc .b.kid{background:#eafcf6;color:#0d9b7d}
+  .rempty{padding:24px 10px;text-align:center;font-size:11.5px;font-weight:900;color:#b3a9c6}
+  .hcannot{margin-top:10px;font-size:10px;line-height:1.7;color:#b3a9c6;font-weight:800;letter-spacing:-.2px}
+
+  /* course */
+  .cbody .step{display:flex;gap:11px;padding:11px 0;border-top:1px dashed #f0eaf9}
+  .cbody .step:first-child{border-top:0;padding-top:2px}
+  .step .fl{width:40px;height:40px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:10.5px;font-weight:900;letter-spacing:-.3px;background:linear-gradient(150deg,#9a6bff,#c39dff);color:#fff;box-shadow:0 6px 14px rgba(154,107,255,.32)}
+  .step .fl.pink{background:linear-gradient(150deg,#ff6f91,#ff9db5);box-shadow:0 6px 14px rgba(255,111,145,.32)}
+  .step .fl.sun{background:linear-gradient(150deg,#ffb703,#ffd93d);color:#6a4600;box-shadow:0 6px 14px rgba(255,183,3,.32)}
+  .step .fl.mint{background:linear-gradient(150deg,#16c2a0,#7fe9d2);box-shadow:0 6px 14px rgba(22,194,160,.3)}
+  .step .sb{min-width:0;flex:1}
+  .step .sb b{display:block;font-size:12.5px;font-weight:900;letter-spacing:-.4px}
+  .step .sb p{margin:3px 0 0;font-size:11px;line-height:1.65;color:#9489aa;font-weight:800;letter-spacing:-.2px}
+  .step .sb p b{display:inline;font-size:11px;color:#6b53a8}
+  .warn{margin-top:12px;border-radius:16px;padding:11px 13px;background:#fff3f7;border:1.5px dashed #ffc2d6;font-size:10.5px;line-height:1.65;color:#c02a5e;font-weight:900;letter-spacing:-.2px}
+  .hint{margin-top:10px;border-radius:16px;padding:11px 13px;background:#f4f0ff;font-size:10.5px;line-height:1.65;color:#6b53a8;font-weight:900;letter-spacing:-.2px}
+
+  /* ticket split */
+  .split{display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#f6f0ff,#fff2f8);border:1.5px solid #ece0ff;border-radius:18px;padding:11px 13px;margin-bottom:10px}
+  .split .lb{font-size:11px;font-weight:900;color:#7b4bd6;letter-spacing:-.2px}
+  .split .lb small{display:block;font-size:9.5px;color:#a294c0;font-weight:800;margin-top:1px}
+  .stepper{margin-left:auto;display:flex;align-items:center;gap:9px}
+  .stepper button{width:28px;height:28px;border-radius:10px;background:#fff;color:#7b4bd6;font-size:15px;font-weight:900;box-shadow:0 3px 8px rgba(122,88,160,.16);display:grid;place-items:center}
+  .stepper b{font-size:16px;font-weight:900;min-width:20px;text-align:center;color:#4a3d63}
+
+  .trow{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:15px;border:1.5px solid #f2ecfa;background:#fdfaff;margin-top:6px;position:relative}
+  .trow .tl2{min-width:0;flex:1}
+  .trow .tl2 b{display:block;font-size:11.5px;font-weight:900;letter-spacing:-.3px}
+  .trow .tl2 small{display:block;font-size:9.5px;color:#9a8fae;font-weight:800;margin-top:1px}
+  .trow .tv{text-align:right;flex:none}
+  .trow .tv b{display:block;font-size:15px;font-weight:900;letter-spacing:-.6px;color:#4a3d63}
+  .trow .tv small{display:block;font-size:9px;color:#b3a9c6;font-weight:800;margin-top:1px}
+  .trow.best{background:linear-gradient(135deg,#fff6e0,#fff1f7);border-color:#ffd88a;box-shadow:0 8px 18px rgba(255,183,3,.16)}
+  .trow.best .tv b{color:#d8482a}
+  .save{margin-top:9px;border-radius:14px;padding:10px 12px;background:#eafcf6;border:1.5px solid #bfeedf;font-size:10.5px;font-weight:900;color:#0d9b7d;line-height:1.55;letter-spacing:-.2px}
+  .save b{color:#07836a}
+
+  /* parking calc */
+  .field{margin-top:13px}
+  .field label{display:flex;align-items:baseline;gap:6px;font-size:11px;font-weight:900;color:#8e83a6;letter-spacing:-.2px;margin-bottom:7px}
+  .field label b{margin-left:auto;font-size:15px;font-weight:900;color:#c02a5e;letter-spacing:-.4px}
+  .field label span{font-size:9px;color:#b3a9c6;font-weight:800}
+  .field input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:999px;background:linear-gradient(90deg,#b39dff,#ff7aa8);outline:none}
+  .field input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:4px solid #8a6dff;box-shadow:0 3px 9px rgba(138,109,255,.4)}
+  .numbox{display:flex;align-items:center;gap:8px;border:1.5px solid #efe6f5;background:#fff;border-radius:14px;padding:9px 12px}
+  .numbox input{flex:1;min-width:0;border:0;outline:none;background:none;font-size:15px;font-weight:900;color:#4a3d63;letter-spacing:-.4px;text-align:right}
+  .numbox span{font-size:11px;font-weight:900;color:#b3a9c6}
+  .quick{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+  .qb{border:1.5px solid #efe6f5;background:#fff;border-radius:10px;padding:6px 9px;font-size:10px;font-weight:900;color:#9a8fae;letter-spacing:-.2px}
+  .qb.on{background:#fff6e0;border-color:#ffd88a;color:#a06a00}
+
+  .presult{margin-top:14px;border-radius:24px;padding:15px;background:linear-gradient(140deg,#6b53c8 0%,#8a6dff 55%,#ff7aa8 100%);color:#fff;box-shadow:0 16px 32px rgba(122,88,160,.32);position:relative;overflow:hidden}
+  .presult .lb{font-size:10.5px;font-weight:900;opacity:.9;letter-spacing:-.2px}
+  .prnum{display:block;font-size:30px;font-weight:900;letter-spacing:-1.4px;margin-top:2px;line-height:1.15;color:#fff}
+  .prnum small{font-size:13px;font-weight:900;margin-left:3px}
+  .presult .meta{margin-top:5px;font-size:10px;font-weight:900;opacity:.88;letter-spacing:-.2px}
+  .plines{margin-top:11px;display:flex;flex-direction:column;gap:5px}
+  .pline{display:flex;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:-.2px;color:rgba(255,255,255,.92)}
+  .pline b{margin-left:auto;font-weight:900;white-space:nowrap}
+  .pline.free b{color:#b6ffe9}
+  .ptips{margin-top:11px;display:flex;flex-direction:column;gap:6px}
+  .ptip{border-radius:14px;padding:9px 11px;background:#fff8e8;border:1.5px dashed #ffd9a8;font-size:10.5px;line-height:1.6;font-weight:900;color:#a06a00;letter-spacing:-.2px}
+  .ptip b{color:#d8482a}
+  .ptip.gray{background:#f8f6ff;border-color:#e9e1f7;color:#9a8fae}
+  .pfine{margin-top:9px;font-size:9.5px;line-height:1.65;color:#b3a9c6;font-weight:800;letter-spacing:-.2px}
+
+  /* animations */
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes drift{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+  @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.05)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .wheelspin{animation:spin 22s linear infinite;transform-origin:50% 50%}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+  @media(max-width:480px){
+    body{display:block;padding:0;min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#e9f6ff,#fdf1f8 40%,#fff8ec)}
+    .phone{width:100%;height:100vh;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="app">
+
+    <!-- background sky -->
+    <div class="bgart" aria-hidden="true">
+      <svg class="cl a" width="86" height="42" viewBox="0 0 86 42"><g fill="#fff" opacity=".85"><ellipse cx="24" cy="26" rx="20" ry="12"/><ellipse cx="44" cy="20" rx="16" ry="13"/><ellipse cx="60" cy="27" rx="15" ry="10"/></g></svg>
+      <svg class="cl b" width="70" height="36" viewBox="0 0 70 36"><g fill="#fff" opacity=".8"><ellipse cx="20" cy="23" rx="17" ry="10"/><ellipse cx="38" cy="17" rx="14" ry="11"/><ellipse cx="52" cy="24" rx="12" ry="8"/></g></svg>
+      <svg class="cl c" width="60" height="30" viewBox="0 0 60 30"><g fill="#fff" opacity=".7"><ellipse cx="17" cy="19" rx="14" ry="8"/><ellipse cx="33" cy="14" rx="12" ry="9"/><ellipse cx="45" cy="20" rx="10" ry="7"/></g></svg>
+      <svg class="st a" width="16" height="16" viewBox="0 0 16 16"><path d="M8 0l1.9 5.1L15 7l-5.1 1.9L8 14l-1.9-5.1L1 7l5.1-1.9z" fill="#ffd93d"/></svg>
+      <svg class="st b" width="12" height="12" viewBox="0 0 16 16"><path d="M8 0l1.9 5.1L15 7l-5.1 1.9L8 14l-1.9-5.1L1 7l5.1-1.9z" fill="#ff9ec4"/></svg>
+      <svg class="st c" width="14" height="14" viewBox="0 0 16 16"><path d="M8 0l1.9 5.1L15 7l-5.1 1.9L8 14l-1.9-5.1L1 7l5.1-1.9z" fill="#b39dff"/></svg>
+    </div>
+
+    <main class="view" id="view">
+
+      <!-- ==================== HOME ==================== -->
+      <section class="tab on" id="tab-home">
+        <div class="status">
+          <svg class="art" viewBox="0 0 120 92" aria-hidden="true">
+            <circle cx="98" cy="14" r="9" fill="#ffd93d"/>
+            <g class="wheelspin" style="transform-origin:56px 68px">
+              <g transform="translate(56 68)">
+                <circle r="3" fill="#ff6f91"/>
+                <g stroke="#8a6dff" stroke-width="2" opacity=".85">
+                  <line x1="0" y1="-24" x2="0" y2="24"/><line x1="-24" y1="0" x2="24" y2="0"/>
+                  <line x1="-17" y1="-17" x2="17" y2="17"/><line x1="17" y1="-17" x2="-17" y2="17"/>
+                </g>
+                <circle r="24" fill="none" stroke="#8a6dff" stroke-width="2.4" opacity=".9"/>
+                <g fill="#ffd93d" stroke="#ffb703" stroke-width="1">
+                  <rect x="-4.5" y="-33" width="9" height="7.5" rx="2.4"/>
+                  <rect x="19" y="-4.5" width="9" height="9" rx="2.4" fill="#ff9ec4" stroke="#ff6f91"/>
+                  <rect x="-4.5" y="25.5" width="9" height="7.5" rx="2.4" fill="#6ec6ff" stroke="#3aa8f0"/>
+                  <rect x="-28" y="-4.5" width="9" height="9" rx="2.4" fill="#57e0c0" stroke="#16c2a0"/>
+                  <rect x="13" y="-25" width="8" height="6.6" rx="2" fill="#6ec6ff" stroke="#3aa8f0"/>
+                  <rect x="-21" y="-25" width="8" height="6.6" rx="2" fill="#ff9ec4" stroke="#ff6f91"/>
+                  <rect x="13" y="18.4" width="8" height="6.6" rx="2" fill="#57e0c0" stroke="#16c2a0"/>
+                  <rect x="-21" y="18.4" width="8" height="6.6" rx="2" fill="#ffd93d" stroke="#ffb703"/>
+                </g>
+              </g>
+            </g>
+            <path d="M56 68 L44 92 M56 68 L68 92" stroke="#c3b2f0" stroke-width="3" stroke-linecap="round"/>
+            <g transform="translate(18 64)">
+              <circle r="8" fill="#ffd93d"/>
+              <circle cx="-3" cy="-1" r="1.3" fill="#7a5c00"/><circle cx="3" cy="-1" r="1.3" fill="#7a5c00"/>
+              <path d="M-2.6 2.4q2.6 2.4 5.2 0" stroke="#7a5c00" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+              <circle cx="-5.5" cy="2" r="1.6" fill="#ff9ec4" opacity=".8"/><circle cx="5.5" cy="2" r="1.6" fill="#ff9ec4" opacity=".8"/>
+            </g>
+            <g class="st" style="animation-delay:.4s"><path d="M34 22l1.4 3.6L39 27l-3.6 1.4L34 32l-1.4-3.6L29 27l3.6-1.4z" fill="#ff9ec4"/></g>
+          </svg>
+          <div class="st-row">
+            <span class="dot" id="stDot"></span>
+            <b id="stHours">오늘 12:00 ~ 21:00</b>
+            <span class="st-badge" id="stBadge">영업중</span>
+          </div>
+          <div class="st-sub" id="stSub">9F 하늘그네·미니바이킹은 평일 5F 매표소에서 예약 후 탑승</div>
+        </div>
+
+        <div class="bigs">
+          <button class="big p1" data-sheet="course">
+            <span class="ic">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <g transform="translate(20 19)">
+                  <circle r="12" fill="none" stroke="#ff6f91" stroke-width="2.4"/>
+                  <g stroke="#ff9eb8" stroke-width="1.8"><line x1="0" y1="-12" x2="0" y2="12"/><line x1="-12" y1="0" x2="12" y2="0"/><line x1="-8.5" y1="-8.5" x2="8.5" y2="8.5"/><line x1="8.5" y1="-8.5" x2="-8.5" y2="8.5"/></g>
+                  <circle r="2" fill="#ff4d7a"/>
+                  <g fill="#ffd93d" stroke="#ffb703" stroke-width=".9"><rect x="-2.6" y="-17" width="5.2" height="4.4" rx="1.4"/><rect x="10.6" y="-2.6" width="5.2" height="5.2" rx="1.4" fill="#6ec6ff" stroke="#3aa8f0"/><rect x="-2.6" y="12.6" width="5.2" height="4.4" rx="1.4" fill="#ff9ec4" stroke="#ff6f91"/><rect x="-15.8" y="-2.6" width="5.2" height="5.2" rx="1.4" fill="#57e0c0" stroke="#16c2a0"/></g>
+                </g>
+                <path d="M20 30l-5 7M20 30l5 7" stroke="#ffb3c7" stroke-width="2.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="tx"><b>오늘 우리 1분 코스</b><small>커플 데이트 · 친구끼리 스릴 · 인생샷</small></span>
+            <span class="chev">›</span>
+          </button>
+
+          <button class="big p2" data-sheet="key">
+            <span class="ic">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <path d="M4 27c6 0 8-9 14-9s7 7 12 7" fill="none" stroke="#3aa8f0" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M4 33c6 0 9-7 15-7s7 5 12 5" fill="none" stroke="#b9dcf8" stroke-width="2" stroke-linecap="round"/>
+                <g transform="translate(27 15) rotate(-8)">
+                  <rect x="-7" y="-6" width="15" height="11" rx="4" fill="#ffd93d" stroke="#ffb703" stroke-width="1.4"/>
+                  <circle cx="-2.6" cy="-.5" r="1.2" fill="#7a5c00"/><circle cx="2.6" cy="-.5" r="1.2" fill="#7a5c00"/>
+                  <path d="M-2.2 2.2q2.2 2 4.4 0" stroke="#7a5c00" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                </g>
+                <path d="M7 12l1 2.6 2.6 1-2.6 1L7 19.2l-1-2.6-2.6-1 2.6-1z" fill="#ff9ec4"/>
+              </svg>
+            </span>
+            <span class="tx"><b>스릴·키별 탈 거 찾기</b><small>33기종을 스릴·실내외·키로 1초 필터</small></span>
+            <span class="chev">›</span>
+          </button>
+
+          <button class="big p3" data-sheet="park">
+            <span class="ic">
+              <svg viewBox="0 0 40 40" aria-hidden="true">
+                <circle cx="20" cy="20" r="12" fill="#ffd93d" stroke="#ffb703" stroke-width="2"/>
+                <text x="20" y="25" text-anchor="middle" font-size="13" font-weight="900" fill="#8a5c00" font-family="system-ui,sans-serif">₩</text>
+                <path d="M33 9l.9 2.3L36 12l-2.1.8L33 15l-.9-2.2L30 12l2.1-.7z" fill="#ff9ec4"/>
+                <path d="M7 27l.7 1.8L9.5 29l-1.8.6L7 31.4l-.7-1.8L4.5 29l1.8-.6z" fill="#6ec6ff"/>
+              </svg>
+            </span>
+            <span class="tx"><b>최저가·더치페이 계산기</b><small>23,900 vs 25,500 vs 27,000 + 주차 할인</small></span>
+            <span class="chev">›</span>
+          </button>
+        </div>
+
+        <button class="banner" id="goUp">
+          <span class="art">
+            <svg width="130" height="110" viewBox="0 0 130 110" aria-hidden="true">
+              <g transform="translate(72 42)">
+                <g class="wheelspin" style="transform-origin:0 0">
+                  <circle r="26" fill="none" stroke="#fff" stroke-width="2.4"/>
+                  <g stroke="#fff" stroke-width="1.8"><line x1="0" y1="-26" x2="0" y2="26"/><line x1="-26" y1="0" x2="26" y2="0"/><line x1="-18" y1="-18" x2="18" y2="18"/><line x1="18" y1="-18" x2="-18" y2="18"/></g>
+                  <g fill="#fff"><rect x="-4" y="-34" width="8" height="6" rx="2"/><rect x="21" y="-3" width="8" height="6" rx="2"/><rect x="-4" y="28" width="8" height="6" rx="2"/><rect x="-29" y="-3" width="8" height="6" rx="2"/></g>
+                </g>
+                <path d="M0 0l-9 34M0 0l9 34" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+              </g>
+              <path d="M6 92l3 7 8 .6-6 5 2 8-7-4.4L-1 112l2-8-6-5 8-.6z" fill="#fff" opacity=".8" transform="translate(0 -8)"/>
+            </svg>
+          </span>
+          <span class="l1">1~3층 굿즈샵·오락실만 보고 가기엔 아까워!</span>
+          <span class="l2">지금 7~9층 루프탑 <em>관람차</em>·<em>하늘그네</em> 운영 중!</span>
+          <span class="shine"></span>
+        </button>
+
+        <div class="chat">
+          <div class="chat-head">
+            <svg class="av" viewBox="0 0 36 36" aria-hidden="true">
+              <circle cx="18" cy="18" r="14" fill="#b39dff"/>
+              <circle cx="13" cy="16" r="2" fill="#fff"/><circle cx="23" cy="16" r="2" fill="#fff"/>
+              <path d="M13.5 22q4.5 4 9 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <circle cx="9" cy="21" r="2.4" fill="#ff9ec4" opacity=".9"/><circle cx="27" cy="21" r="2.4" fill="#ff9ec4" opacity=".9"/>
+              <path d="M18 2l1.6 3.6L23 7l-3.4 1.4L18 12l-1.6-3.6L13 7l3.4-1.4z" fill="#ffd93d"/>
+            </svg>
+            <b>스파크 도우미</b>
+            <small>실제 정보로만 답해요</small>
+          </div>
+          <div class="chat-body">
+            <div class="msg bot" id="chatIntro">뭐가 궁금해? 인생샷 명당, 9층 예약, 할인까지 바로 알려줄게.</div>
+            <div class="chatlog" id="chatlog"></div>
+            <div class="chips" id="chips">
+              <button class="chip" data-q="인생샷 명당 어디예요?">인생샷 명당 어디예요?</button>
+              <button class="chip" data-q="9층 하늘그네 예약 방법">9층 하늘그네 예약 방법</button>
+              <button class="chip" data-q="페스타 23,900원 할인?">페스타 23,900원 할인?</button>
+            </div>
+            <form class="ask" id="askForm" autocomplete="off">
+              <input id="askInput" type="text" enterkeyhint="send" placeholder="직접 물어보기 (예: 120cm 뭐 타?)">
+              <button type="submit" aria-label="보내기">↑</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FLOORS ==================== -->
+      <section class="tab" id="tab-floors">
+        <div class="pageHead">
+          <h1>층별 한눈에</h1>
+          <p>1F부터 9F까지, 보는 구간 셋으로 나눴어</p>
+        </div>
+
+        <div class="callout">
+          <b>3F에서 끝내지 마!</b> 굿즈 사고 5F 통합 매표소로 → 5~6F 실내 → 7F 관람차 → 9F 루프탑. 이 순서면 한 번에 다 돌아.
+        </div>
+
+        <div class="segs">
+          <button class="seg" data-jump="g-low">🛍️ 1~3F 상가·오락실</button>
+          <button class="seg" data-jump="g-food">🍜 4F 식당가</button>
+          <button class="seg hot" data-jump="g-play">🎡 5~9F 놀이존</button>
+        </div>
+
+        <div class="group" id="g-low">
+          <button class="ghead" data-toggle>
+            <span class="ge">🛍️</span>
+            <span class="gn">1~3F</span>
+            <span class="gt">상가·오락실</span>
+            <span class="pill">굿즈·오락</span>
+            <span class="arw">▾</span>
+          </button>
+          <div class="gbody">
+            <div class="frow">
+              <div class="fnum"><b>1F</b><small>입구</small></div>
+              <div class="fmain">
+                <h4>먹고 놀고, 고객센터</h4>
+                <div class="tags"><span class="tag">세븐일레븐</span><span class="tag">쉐이크쉑</span><span class="tag">짱오락실 2·3호점</span><span class="tag">투썸플레이스</span><span class="tag fac">고객센터</span><span class="tag fac">물품 보관함</span><span class="tag fac">자전거 보관함·락커(유료)</span></div>
+              </div>
+            </div>
+            <div class="frow">
+              <div class="fnum"><b>2F</b><small>쇼핑</small></div>
+              <div class="fmain">
+                <h4>에잇세컨즈</h4>
+                <div class="tags"><span class="tag">에잇세컨즈</span></div>
+              </div>
+            </div>
+            <div class="frow">
+              <div class="fnum"><b>3F</b><small>덕질</small></div>
+              <div class="fmain">
+                <h4>굿즈샵 — 여기서 끝내지 마</h4>
+                <div class="tags"><span class="tag">SMG</span><span class="tag">애니메이션 굿즈샵(#대키하바라)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group" id="g-food">
+          <button class="ghead" data-toggle>
+            <span class="ge">🍜</span>
+            <span class="gn">4F</span>
+            <span class="gt">식당가</span>
+            <span class="pill">점심·저녁</span>
+            <span class="arw">▾</span>
+          </button>
+          <div class="gbody">
+            <div class="frow">
+              <div class="fnum"><b>4F</b><small>식사</small></div>
+              <div class="fmain">
+                <h4>밥 먹으러 여기로</h4>
+                <div class="tags"><span class="tag">바르미 스시샤브</span><span class="tag">집밥중독</span><span class="tag">춘칭훠궈 무한리필</span><span class="tag">블랑쥬의원</span><span class="tag fac">장애인 엘리베이터(4호기)</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="group hot open" id="g-play">
+          <button class="ghead" data-toggle>
+            <span class="ge">🎡</span>
+            <span class="gn">5~9F</span>
+            <span class="gt">핵심 놀이존</span>
+            <span class="pill">33기종</span>
+            <span class="arw">▾</span>
+          </button>
+          <div class="gbody">
+            <div class="frow">
+              <div class="fnum"><b>5F</b><small>매표소</small></div>
+              <div class="fmain">
+                <h4>통합 매표소 · 스파크필드 · 펀앤챌린지</h4>
+                <div class="tags"><span class="tag ride">스파크필드</span><span class="tag ride">펀앤챌린지</span><span class="tag ride">키즈존</span><span class="tag fac">통합 매표소</span><span class="tag fac">의무실</span><span class="tag fac">물품 보관함</span></div>
+              </div>
+            </div>
+            <div class="frow">
+              <div class="fnum"><b>6F</b><small>놀이</small></div>
+              <div class="fmain">
+                <h4>볼링장 · 스낵바 · 스파크필드</h4>
+                <div class="tags"><span class="tag ride">스파크볼(볼링장)</span><span class="tag ride">스파크필드</span><span class="tag">스낵바</span><span class="tag">향수&amp;향기(AROMA FOREST)</span><span class="tag fac">퓨리움</span></div>
+              </div>
+            </div>
+            <div class="frow">
+              <div class="fnum"><b>7F</b><small>관람차</small></div>
+              <div class="fmain">
+                <h4>대관람차가 있는 대표 층</h4>
+                <div class="tags"><span class="tag ride">대관람차</span><span class="tag ride">디스크'오</span><span class="tag ride">트위스트타워</span><span class="tag ride">스핀 범퍼카</span><span class="tag">짱오락실</span><span class="tag">푸드카트</span><span class="tag fac">매표 키오스크</span><span class="tag fac">물품 보관함</span></div>
+              </div>
+            </div>
+            <div class="frow">
+              <div class="fnum"><b>8F</b><small>쉼</small></div>
+              <div class="fmain">
+                <h4>PC방 · 휴게공간</h4>
+                <div class="tags"><span class="tag">레드포스PC방</span><span class="tag ride">스파크랜드(VR)</span><span class="tag fac">휴게공간</span></div>
+              </div>
+            </div>
+            <div class="frow">
+              <div class="fnum"><b>9F</b><small>옥상</small></div>
+              <div class="fmain">
+                <h4>루프탑 기종 3종 (평일 예약제)</h4>
+                <div class="tags"><span class="tag ride">미니바이킹</span><span class="tag ride">점핑스타</span><span class="tag ride">하늘그네</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== PRICE ==================== -->
+      <section class="tab" id="tab-price">
+        <div class="pageHead">
+          <h1>최저가·공지</h1>
+          <p>같은 자유이용권, 어디서 사느냐로 3,100원 차이</p>
+        </div>
+
+        <div class="pcard">
+          <h3>자유이용권 최저가</h3>
+          <p class="sub">2026-12-15 기준 · 채널별 실제 판매가</p>
+
+          <div class="prow" id="rowFesta">
+            <div class="pl"><b>2026 스파크 페스타</b><small>12.18~12.27 · 인스타그램 팔로우</small></div>
+            <div class="pv"><b>23,900</b><small>30,000</small></div>
+            <span class="flag" id="festaFlag">D-3</span>
+          </div>
+
+          <div class="prow" id="rowNaver">
+            <div class="pl"><b>네이버 예약</b><small>15% 할인 · 12.31까지 · 미사용 100% 환불</small></div>
+            <div class="pv"><b>25,500</b><small>30,000</small></div>
+            <span class="flag blue" id="naverFlag">지금 최저가</span>
+          </div>
+
+          <div class="prow">
+            <div class="pl"><b>5F 매표소 현장</b><small>키오스크·현장 발권 · 특별할인가 12.31까지</small></div>
+            <div class="pv"><b>27,000</b><small>30,000</small></div>
+          </div>
+
+          <div class="note">
+            <b>올데이패스</b> A·B·C(2개 시설) 정가 60,000 → 현장 39,000 / 네이버 (필드발권) 36,000 / 페스타 33,900.<br>
+            D(3개 시설) 정가 90,000 → 현장 49,000 / 페스타 42,900.
+          </div>
+        </div>
+
+        <div class="pcard">
+          <h3>12월 이벤트</h3>
+          <p class="sub">공식 홈페이지·네이버·카카오에는 12월 글이 없고, 인스타그램이 유일한 공개 출처야</p>
+
+          <div class="evt">
+            <span class="tag2">12.18 ~ 12.27</span>
+            <b class="t">2026 스파크 페스타</b>
+            <ul>
+              <li>인스타 팔로우 할인 — 자유이용권 23,900 / 올데이패스 A·B·C 33,900 / D 42,900</li>
+              <li>산타의 비밀 선물 12.23~25 · 당일 티켓 영수증 지참 · 5F 매표소 하루 60개</li>
+              <li>크리스마스 키링 만들기 12.25~26 14:00~16:00 · 초등 3학년 이하 하루 30명 무료</li>
+              <li>크리스마스 스탬프 투어 12.21~25 · 5F~7F 포토존 · 5F 접수</li>
+            </ul>
+          </div>
+
+          <div class="evt">
+            <span class="tag2 blue">12.04 ~ 2027.01.03</span>
+            <b class="t">Snow Time — 눈꽃 연출</b>
+            <p>7F 대관람차 앞에서 회차별 15분. 요일마다 시간이 달라서 방문 당일 인스타그램 공지나 현장 안내를 봐야 하고, 날씨에 따라 운영이 바뀌어.</p>
+          </div>
+        </div>
+
+        <div class="pcard">
+          <h3>단품으로 탈 거면</h3>
+          <p class="sub">스파크랜드 7~9F 기종만 단품 발권 (스파크필드·펀앤챌린지는 자유이용권 포함)</p>
+          <div class="sgrid">
+            <div class="sitem"><b>대관람차</b><small>36개월 이하 무료</small><span>9,000원</span></div>
+            <div class="sitem"><b>디스크'오</b><small>120cm 이상</small><span>6,000원</span></div>
+            <div class="sitem"><b>스핀 범퍼카</b><small>보호자 동승 7,000원</small><span>5,000원</span></div>
+            <div class="sitem"><b>하늘그네</b><small>120cm↑ · 90kg↓</small><span>5,000원</span></div>
+            <div class="sitem"><b>트위스트타워</b><small>110cm 이상</small><span>4,000원</span></div>
+            <div class="sitem"><b>미니바이킹</b><small>100cm↑ · 9F</small><span>4,000원</span></div>
+            <div class="sitem"><b>점핑스타</b><small>90cm↑ · 9F</small><span>4,000원</span></div>
+            <div class="sitem"><b>VR (UFO·어드벤쳐)</b><small>100cm 이상</small><span>5,000원</span></div>
+          </div>
+          <div class="note">
+            대관람차는 채널마다 달라 — 현장 9,000 / 네이버 11,000 / 요금표 12,000. 2개 이상 탈 거면 자유이용권이 이득.
+          </div>
+        </div>
+
+        <div class="pcard">
+          <h3>알아두면 돈 되는 것</h3>
+          <div class="note" style="margin-top:2px">
+            · <b>네이버 예약</b>은 그린티켓이라 이용 못 해도 100% 환불, <b>현장 발권은 취소·환불 불가</b>.<br>
+            · 티켓 양도·재판매는 안 돼.<br>
+            · 입장 마감은 <b>마감 20분 전</b>.<br>
+            · 주차 할인에서 <b>짱오락실 결제액은 제외</b>.<br>
+            · 키즈존은 <b>미끄럼방지 양말</b> 필수.
+          </div>
+          <div class="contact">
+            <a class="primary" href="tel:0532302010">📞 1F 고객센터 053-230-2010</a>
+            <a href="https://pf.kakao.com/_tFMTb" target="_blank" rel="noopener">💬 카카오톡 채널</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="tabbar">
+      <button class="tabbtn on" data-tab="home"><span class="ic">🏠</span>홈</button>
+      <button class="tabbtn" data-tab="floors"><span class="ic">🏢</span>층별 한눈에</button>
+      <button class="tabbtn" data-tab="price"><span class="ic">🎟️</span>최저가·공지</button>
+    </nav>
+  </div>
+
+  <!-- ==================== SHEET ==================== -->
+  <div class="sheetwrap" id="sheetWrap">
+    <div class="backdrop" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="shandle"></div>
+      <div class="shead">
+        <h3 id="sheetTitle">제목</h3>
+        <button class="cls" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="sbody" id="sheetBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============================================================
+     0. 실제 데이터 (backend/knowledge.json, 2026-12-14 확인)
+     ============================================================ */
+  var TEL = "053-230-2010";
+
+  // 33기종 — 키 제한 · 보호자 조건 · 실내/야외 · 스릴 여부
+  // min: 혼자 탑승 가능 최소 키 / gMin: 보호자 동반 시 최소 키 / max: 최대 키
+  var RIDES = [
+    // 5F 키즈존
+    {n:"키즈 트램플린", f:"5F", min:80, max:140, io:"in", price:"이용권 포함", kid:true},
+    {n:"키즈 회전목마", f:"5F", min:0, max:110, io:"in", price:"이용권 포함", kid:true},
+    {n:"키즈 자이언트 정글짐", f:"5F", min:90, gMin:0, io:"in", price:"이용권 포함", kid:true, tag:"보호자 동반 시 완화"},
+    {n:"키즈 뱅글이", f:"5F", min:0, max:90, io:"in", price:"이용권 포함", kid:true, tag:"보호자 동반 권장"},
+    {n:"키즈 뱅뱅이", f:"5F", min:90, io:"in", price:"이용권 포함", kid:true},
+    {n:"키즈 챌린지", f:"5F", min:90, io:"in", price:"이용권 포함", kid:true},
+    {n:"키즈 블럭존", f:"5F", min:0, io:"in", price:"이용권 포함", kid:true},
+    {n:"키즈 러닝존", f:"5F", min:80, max:120, io:"in", price:"이용권 포함", kid:true},
+    // 5~6F 스파크필드
+    {n:"아트 클라이밍", f:"5~6F", min:100, io:"in", price:"이용권 포함"},
+    {n:"드롭 슬라이드", f:"5~6F", min:110, io:"in", price:"이용권 포함", thrill:true},
+    {n:"짚코스터", f:"5~6F", min:120, io:"in", price:"이용권 포함", thrill:true},
+    {n:"하이로프", f:"5~6F", min:150, io:"in", price:"이용권 포함", thrill:true},
+    {n:"레이저 서바이벌", f:"5~6F", min:120, io:"in", price:"이용권 포함"},
+    {n:"스텝바이스텝", f:"5~6F", min:0, io:"in", price:"이용권 포함"},
+    {n:"퀵플라잇", f:"5~6F", min:120, io:"in", price:"이용권 포함", thrill:true},
+    {n:"드론배틀", f:"5~6F", min:0, io:"in", price:"이용권 포함"},
+    {n:"매직 VR", f:"5~6F", min:100, io:"in", price:"이용권 포함"},
+    {n:"슈팅 VR", f:"5~6F", min:100, io:"in", price:"이용권 포함", tag:"15세 이상"},
+    {n:"호버보드 VR", f:"5~6F", min:145, max:190, io:"in", price:"이용권 포함"},
+    {n:"레이싱 모토", f:"5~6F", min:140, io:"in", price:"이용권 포함"},
+    {n:"스크린 축구", f:"5~6F", min:100, io:"in", price:"이용권 포함"},
+    {n:"캔디크러쉬", f:"5~6F", min:100, io:"in", price:"이용권 포함"},
+    {n:"스크린 사격", f:"5~6F", min:120, io:"in", price:"이용권 포함", tag:"권총만 100cm"},
+    {n:"플레이스테이션", f:"5~6F", min:0, io:"in", price:"이용권 포함"},
+    // 7F 스파크랜드
+    {n:"대관람차", f:"7F", min:130, gMin:0, io:"out", price:"9,000원", tag:"130cm 이하 보호자 동승"},
+    {n:"스핀 범퍼카", f:"7F", min:120, gMin:90, io:"in", price:"5,000원", thrill:true, tag:"지붕 있음"},
+    {n:"디스크'오", f:"7F", min:120, io:"out", price:"6,000원", thrill:true},
+    {n:"트위스트타워", f:"7F", min:110, io:"out", price:"4,000원", thrill:true},
+    // 9F 옥상
+    {n:"미니바이킹", f:"9F", min:100, io:"out", price:"4,000원", tag:"미취학은 보호자 동반"},
+    {n:"점핑스타", f:"9F", min:90, io:"out", price:"4,000원", thrill:true},
+    {n:"하늘그네", f:"9F", min:120, io:"out", price:"5,000원", thrill:true, tag:"90kg 이하"},
+    // 스파크랜드 VR (홈페이지 층 표기 없음)
+    {n:"VR(UFO)", f:"7~9F", min:100, io:"in", price:"5,000원"},
+    {n:"VR(어드벤쳐)", f:"7~9F", min:100, io:"in", price:"5,000원"}
+  ];
+
+  var GROUPS = [
+    {k:"5F", label:"5F 키즈존", hint:"미끄럼방지 양말 필수"},
+    {k:"5~6F", label:"5~6F 스파크필드", hint:"단품 불가 · 자유이용권 포함"},
+    {k:"7F", label:"7F 스파크랜드", hint:"대관람차·디스크오"},
+    {k:"9F", label:"9F 루프탑", hint:"평일 14:00~17:00 예약제"},
+    {k:"7~9F", label:"스파크랜드 VR", hint:"층 표기 없음"}
+  ];
+
+  /* ============================================================
+     1. 오늘 영업시간 · 페스타 D-day
+     ============================================================ */
+  var now = new Date();
+  var day = now.getDay();
+  var isWeekend = (day === 0 || day === 6);
+  var DAYNAME = ["일","월","화","수","목","금","토"];
+  var openMin = isWeekend ? 11*60+30 : 12*60;
+  var closeMin = isWeekend ? 22*60 : 21*60;
+  var nowMin = now.getHours()*60 + now.getMinutes();
+  var openState = nowMin < openMin ? "before" : (nowMin < closeMin ? "open" : "after");
+
+  (function initStatus(){
+    var h = isWeekend ? "11:30 ~ 22:00" : "12:00 ~ 21:00";
+    document.getElementById("stHours").textContent = "오늘(" + DAYNAME[day] + ") " + h;
+    var badge = document.getElementById("stBadge");
+    if(openState === "open"){ badge.textContent = "영업중"; }
+    else if(openState === "before"){ badge.textContent = (isWeekend ? "11:30" : "12:00") + " 오픈"; badge.classList.add("closed"); }
+    else { badge.textContent = "오늘 종료"; badge.classList.add("closed"); document.getElementById("stDot").style.background = "#c9ccd6"; }
+    document.getElementById("stSub").textContent = isWeekend
+      ? "9F 루프탑 주말 상시 운영 (하늘그네 11:30~20:00)"
+      : "9F는 평일 5F 매표소 예약제 · 14:00~17:00";
+  })();
+
+  var FESTA_FROM = new Date(2026,11,18), FESTA_TO = new Date(2026,11,27,23,59);
+  var festaState = now < FESTA_FROM ? "before" : (now <= FESTA_TO ? "during" : "after");
+  var festaDays = Math.ceil((FESTA_FROM - now) / 86400000);
+
+  (function initFesta(){
+    var flag = document.getElementById("festaFlag");
+    var rowF = document.getElementById("rowFesta"), rowN = document.getElementById("rowNaver");
+    var nflag = document.getElementById("naverFlag");
+    if(festaState === "during"){
+      flag.textContent = "진행 중";
+      rowF.classList.add("best"); rowN.classList.remove("best");
+      nflag.style.display = "none";
+    } else if(festaState === "before"){
+      flag.textContent = "D-" + festaDays;
+      rowF.classList.remove("best"); rowN.classList.add("best");
+      nflag.textContent = "지금 최저가";
+    } else {
+      flag.textContent = "종료"; flag.classList.add("gray");
+      rowF.classList.remove("best"); rowN.classList.add("best");
+      nflag.textContent = "최저가";
+    }
+  })();
+
+  /* ============================================================
+     2. 탭
+     ============================================================ */
+  var TABNAMES = ["home","floors","price"];
+  function showTab(name){
+    TABNAMES.forEach(function(t){ document.getElementById("tab-" + t).classList.toggle("on", t === name); });
+    Array.prototype.forEach.call(document.querySelectorAll(".tabbtn"), function(b){
+      b.classList.toggle("on", b.getAttribute("data-tab") === name);
+    });
+    document.getElementById("view").scrollTop = 0;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tabbtn"), function(b){
+    b.addEventListener("click", function(){ showTab(b.getAttribute("data-tab")); });
+  });
+
+  /* ============================================================
+     3. 층별 토글 / 점프
+     ============================================================ */
+  Array.prototype.forEach.call(document.querySelectorAll("[data-toggle]"), function(b){
+    b.addEventListener("click", function(){ b.parentNode.classList.toggle("open"); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-jump]"), function(b){
+    b.addEventListener("click", function(){
+      var g = document.getElementById(b.getAttribute("data-jump"));
+      g.classList.add("open");
+      document.getElementById("view").scrollTo({top: g.offsetTop - 8, behavior:"smooth"});
+    });
+  });
+  document.getElementById("goUp").addEventListener("click", function(){
+    showTab("floors");
+    var g = document.getElementById("g-play");
+    g.classList.add("open");
+    setTimeout(function(){
+      document.getElementById("view").scrollTo({top: g.offsetTop - 8, behavior:"smooth"});
+    }, 60);
+  });
+
+  /* ============================================================
+     4. 바텀시트
+     ============================================================ */
+  var sheetWrap = document.getElementById("sheetWrap");
+  var sheetBody = document.getElementById("sheetBody");
+  var sheetTitle = document.getElementById("sheetTitle");
+  var TITLES = {
+    course:"🎡 오늘 우리 1분 코스",
+    key:"🎢 스릴·키별 탈 거 찾기",
+    park:"💸 최저가·더치페이 계산기"
+  };
+  function openSheet(kind){
+    sheetTitle.textContent = TITLES[kind];
+    if(kind === "course"){ sheetBody.innerHTML = tplCourse(); bindCourse(); }
+    if(kind === "key"){ sheetBody.innerHTML = tplKey(); bindKey(); }
+    if(kind === "park"){ sheetBody.innerHTML = tplPark(); bindPark(); }
+    sheetWrap.classList.add("on");
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet(){
+    sheetWrap.classList.remove("on");
+    document.body.style.overflow = "";
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".big"), function(b){
+    b.addEventListener("click", function(){ openSheet(b.getAttribute("data-sheet")); });
+  });
+  sheetWrap.addEventListener("click", function(e){ if(e.target.hasAttribute("data-close")) closeSheet(); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeSheet(); });
+
+  /* ---------------- 4-1. 오늘 우리 1분 코스 ---------------- */
+  var COURSES = {
+    couple: {
+      lead:"해 진 뒤 2~3시간 코스. 5F 매표소에서 표 끊고 7F부터 올라가면 돼.",
+      body:
+        '<div class="step"><div class="fl pink">7F</div><div class="sb"><b>대관람차 — 여기서 시작</b>' +
+          '<p>1인 <b>9,000원</b> · 36개월 이하 무료 · 캐빈 최대 4명. 객실 안에 노래방·에어컨 있음. 평일 22:00까지. 130cm 이하는 보호자 동승.</p></div></div>' +
+        '<div class="step"><div class="fl">7F</div><div class="sb"><b>디스크\'오 → 스핀 범퍼카</b>' +
+          '<p>디스크\'오 <b>6,000원</b>(120cm↑) / 범퍼카 <b>5,000원</b>(보호자 동승 7,000원). 둘 다 7F에서 끝나.</p></div></div>' +
+        '<div class="step"><div class="fl">9F</div><div class="sb"><b>루프탑 하늘그네 야경</b>' +
+          '<p>하늘그네 <b>5,000원</b> · 120cm↑ · 90kg↓. <b>평일은 14:00~17:00 5F 매표소 예약제</b>, 주말·공휴일 11:30~20:00 상시.</p></div></div>' +
+        '<div class="step"><div class="fl mint">6F</div><div class="sb"><b>스낵바에서 마무리</b>' +
+          '<p>6F 스낵바. 볼링 한 게임 하려면 같은 층 스파크볼로.</p></div></div>' +
+        '<div class="hint">1인 15,000원(관람차 9,000 + 디스크\'오 6,000)부터. 3개 이상 타면 자유이용권 25,500원(네이버)이 더 싸.</div>'
+    },
+    thrill: {
+      lead:"스릴 위주로 3~4시간. 5F에서 올데이패스 끊으면 5·6·7F 다 커버돼.",
+      body:
+        '<div class="step"><div class="fl mint">5F</div><div class="sb"><b>펀앤챌린지 — 리그 붙자</b>' +
+          '<p>실내 스포츠 리그 23종. 온라인 가입 후 QR 입장, 이용권은 <b>2시간 이내</b>. 120cm↑(일부 110cm↑).</p></div></div>' +
+        '<div class="step"><div class="fl">7F</div><div class="sb"><b>디스크\'오 · 트위스트타워 · 범퍼카</b>' +
+          '<p>디스크\'오 120cm↑·6,000원 / 트위스트타워 110cm↑·4,000원 / 범퍼카 120cm↑·5,000원. 셋 다 7F 한 층.</p></div></div>' +
+        '<div class="step"><div class="fl pink">9F</div><div class="sb"><b>하늘그네 · 점핑스타</b>' +
+          '<p>하늘그네 120cm↑·90kg↓·5,000원 / 점핑스타 90cm↑·4,000원. 평일은 5F 매표소 예약, 주말은 13:00~20:00.</p></div></div>' +
+        '<div class="step"><div class="fl">6F</div><div class="sb"><b>스파크볼 볼링으로 마무리</b>' +
+          '<p>6F 볼링장 + 스낵바. 다리 풀고 한 게임.</p></div></div>' +
+        '<div class="hint">스파크랜드+펀앤챌린지 = 올데이패스 B 39,000원. 네이버 (필드발권) 올데이패스는 36,000원.</div>'
+    },
+    photo: {
+      lead:"3F 굿즈샵에서 시작해서 7F·9F 루프탑까지 이어지는 포토 코스.",
+      body:
+        '<div class="step"><div class="fl sun">3F</div><div class="sb"><b>#대키하바라 굿즈샵 · SMG</b>' +
+          '<p>3F에서 굿즈 사고 인증샷. 여기서 끝내지 말고 엘리베이터로 5F 통합 매표소.</p></div></div>' +
+        '<div class="step"><div class="fl">5F</div><div class="sb"><b>5F~7F 포토존 (스탬프 투어)</b>' +
+          '<p>12.21~25 크리스마스 스탬프 투어 — 5F~7F 포토존 스탬프 모으면 선물. 5F 접수, 하루 선착순.</p></div></div>' +
+        '<div class="step"><div class="fl pink">7F</div><div class="sb"><b>대관람차 앞 — Snow Time</b>' +
+          '<p>12.04~2027.01.03 눈꽃 연출, 회차별 15분. 요일마다 시간이 달라서 당일 인스타 공지 확인. 대관람차 자체도 22:00까지 운행.</p></div></div>' +
+        '<div class="step"><div class="fl">9F</div><div class="sb"><b>루프탑 야경</b>' +
+          '<p>9F 옥상에서 동성로 야경. 하늘그네 5,000원(120cm↑·90kg↓), 점핑스타 4,000원(90cm↑).</p></div></div>' +
+        '<div class="warn">⚠️ 옥상(7F·9F)은 야외라 비·강풍이면 멈춰. 하늘그네가 제일 먼저 중단되니 눈 오는 날은 시간 여유 두고.</div>'
+    }
+  };
+
+  function tplCourse(){
+    return '' +
+      '<div class="tabsline" id="courseTabs">' +
+        '<button class="tl on" data-c="couple">💗 커플 데이트</button>' +
+        '<button class="tl" data-c="thrill">⚡ 친구끼리</button>' +
+        '<button class="tl" data-c="photo">📸 인생샷</button>' +
+      '</div>' +
+      '<p class="lead" id="courseLead"></p>' +
+      '<div class="cbody" id="courseBody"></div>';
+  }
+
+  function paintCourse(k){
+    var c = COURSES[k];
+    document.getElementById("courseLead").innerHTML = c.lead;
+    document.getElementById("courseBody").innerHTML = c.body;
+  }
+  function bindCourse(){
+    paintCourse("couple");
+    Array.prototype.forEach.call(document.querySelectorAll("#courseTabs .tl"), function(b){
+      b.addEventListener("click", function(){
+        Array.prototype.forEach.call(document.querySelectorAll("#courseTabs .tl"), function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        paintCourse(b.getAttribute("data-c"));
+      });
+    });
+  }
+
+  /* ---------------- 4-2. 스릴·키별 탈 거 찾기 ---------------- */
+  var filterCat = "all";
+  var heightOn = false;
+  var hair = 120;
+
+  function tplKey(){
+    var cats = [
+      {k:"all", t:"전체 33"},
+      {k:"thrill", t:"⚡ 스릴"},
+      {k:"kids", t:"🎠 키즈"},
+      {k:"in", t:"🏠 실내"},
+      {k:"out", t:"🌤 야외"}
+    ].map(function(c){
+      return '<button class="fb' + (c.k === "all" ? " on" : "") + '" data-cat="' + c.k + '">' + c.t + '</button>';
+    }).join("");
+
+    return '' +
+      '<p class="lead">스릴·실내외·키 제한으로 <b>33기종을 바로 필터</b>. 아이 키가 필요하면 슬라이더로 맞춰.</p>' +
+      '<div class="flabel">종류<b id="fLabel">전체</b></div>' +
+      '<div class="frowc" id="catRow">' + cats + '</div>' +
+      '<div class="hsl"><span style="font-size:15px">📏</span>' +
+        '<input type="range" id="hRange" min="80" max="190" step="5" value="120">' +
+        '<div class="val">키 제한 <b id="hVal">OFF</b></div>' +
+      '</div>' +
+      '<div class="rsum"><span class="n" id="rCount">33</span>기종 <span id="rCond">조건 없음</span>' +
+        '<button class="reset" id="rReset">초기화</button></div>' +
+      '<div class="rgrid" id="rGrid"></div>' +
+      '<p class="hcannot" id="rNote"></p>';
+  }
+
+  function rideState(r, h){
+    if(h > (r.max == null ? 999 : r.max)) return {s:"no", why:"키 초과"};
+    if(h >= (r.min || 0)) return {s:"ok"};
+    if(r.gMin != null && h >= r.gMin) return {s:"guard"};
+    return {s:"no", why:"키 부족"};
+  }
+
+  function paintRides(){
+    var h = heightOn ? hair : null;
+    var list = RIDES.filter(function(r){
+      if(filterCat === "thrill" && !r.thrill) return false;
+      if(filterCat === "kids" && !r.kid) return false;
+      if(filterCat === "in" && r.io !== "in") return false;
+      if(filterCat === "out" && r.io !== "out") return false;
+      if(h != null){
+        var st = rideState(r, h);
+        if(st.s === "no") return false;
+      }
+      return true;
+    });
+
+    document.getElementById("rCount").textContent = list.length;
+    var cond = [];
+    if(filterCat === "thrill") cond.push("스릴");
+    if(filterCat === "kids") cond.push("키즈");
+    if(filterCat === "in") cond.push("실내");
+    if(filterCat === "out") cond.push("야외");
+    if(heightOn) cond.push("키 " + hair + "cm");
+    document.getElementById("rCond").textContent = cond.length ? "· " + cond.join(" · ") : "조건 없음";
+
+    if(!list.length){
+      document.getElementById("rGrid").innerHTML = '<div class="rempty" style="grid-column:1/-1">조건에 맞는 기종이 없어 🥲<br>필터를 하나 풀어봐</div>';
+    } else {
+      document.getElementById("rGrid").innerHTML = list.map(function(r){
+        var badges = "";
+        if(r.thrill) badges += '<span class="b thrill">⚡ 스릴</span>';
+        if(r.kid) badges += '<span class="b kid">키즈존</span>';
+        if(h != null && rideState(r, h).s === "guard") badges += '<span class="b guard">보호자 동반</span>';
+        else if(r.tag && r.tag.indexOf("보호자") >= 0) badges += '<span class="b guard">보호자</span>';
+        var minTxt;
+        if(r.min && r.max != null && r.max < 200) minTxt = r.min + "~" + r.max + "cm";
+        else if(r.min) minTxt = r.min + "cm 이상";
+        else if(r.max != null && r.max < 200) minTxt = r.max + "cm 이하";
+        else minTxt = "키 제한 없음";
+        return '<div class="rc">' +
+            '<div class="rct"><b>' + r.n + '</b><span class="io ' + r.io + '">' + (r.io === "in" ? "실내" : "야외") + '</span></div>' +
+            '<div class="rcm">' + r.f + ' · ' + minTxt + '<br>' + r.price + '</div>' +
+            (badges ? '<div class="rcb">' + badges + '</div>' : '') +
+          '</div>';
+      }).join("");
+    }
+
+    document.getElementById("rNote").innerHTML = heightOn
+      ? "키 " + hair + "cm 기준 · 보호자 동반 표시는 동반 시 탑승 가능한 기종이야. 몸무게 제한(하늘그네 90kg·짚코스터 80kg·하이로프 90kg)은 현장 확인."
+      : "키 제한 없이 33기종 전체를 보여주고 있어. 슬라이더를 움직이면 탈 수 있는 것만 남아.";
+  }
+
+  function bindKey(){
+    Array.prototype.forEach.call(document.querySelectorAll("#catRow .fb"), function(b){
+      b.addEventListener("click", function(){
+        filterCat = b.getAttribute("data-cat");
+        Array.prototype.forEach.call(document.querySelectorAll("#catRow .fb"), function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        paintRides();
+      });
+    });
+
+    var rng = document.getElementById("hRange");
+    rng.addEventListener("input", function(){
+      hair = parseInt(rng.value, 10);
+      heightOn = true;
+      document.getElementById("hVal").textContent = hair + "cm";
+      paintRides();
+    });
+
+    document.getElementById("rReset").addEventListener("click", function(){
+      filterCat = "all"; heightOn = false; hair = 120;
+      rng.value = 120;
+      document.getElementById("hVal").textContent = "OFF";
+      Array.prototype.forEach.call(document.querySelectorAll("#catRow .fb"), function(x){
+        x.classList.toggle("on", x.getAttribute("data-cat") === "all");
+      });
+      paintRides();
+    });
+
+    paintRides();
+  }
+
+  /* ---------------- 4-3. 최저가·더치페이 + 주차 ---------------- */
+  var people = 2;
+
+  function tplPark(){
+    return '' +
+      '<div class="tabsline" id="parkTabs">' +
+        '<button class="tl on" data-pt="ticket">🎟️ 티켓 · 더치페이</button>' +
+        '<button class="tl" data-pt="park">🚗 주차 계산</button>' +
+      '</div>' +
+      '<div id="parkPane"></div>';
+  }
+
+  function won(n){ return n.toLocaleString("ko-KR"); }
+
+  function josa(s, a, b){
+    var c = s.charCodeAt(s.length - 1);
+    if(c < 0xAC00 || c > 0xD7A3) return s + b;
+    return s + (((c - 0xAC00) % 28) ? a : b);
+  }
+
+  function tplTicketPane(){
+    return '' +
+      '<div class="split">' +
+        '<div class="lb">자유이용권 N명<small>총액 + 더치페이</small></div>' +
+        '<div class="stepper"><button id="pMinus">−</button><b id="pPeople">' + people + '</b><button id="pPlus">＋</button></div>' +
+      '</div>' +
+      '<div id="tRows"></div>' +
+      '<div class="save" id="tSave"></div>' +
+      '<p class="lead" style="margin-top:12px">1인당 금액은 채널이 같으면 인원과 상관없이 같아. 아래 총액만 인원에 맞춰 계산했어.</p>';
+  }
+
+  function paintTickets(){
+    var units = [
+      {n:"2026 스파크 페스타", d:"12.18~12.27 · 인스타 팔로우", p:23900, note:""},
+      {n:"네이버 예약", d:"15% · 12.31까지 · 미사용 100% 환불", p:25500, note:""},
+      {n:"5F 매표소 현장", d:"키오스크·현장 발권", p:27000, note:""}
+    ];
+    if(festaState === "during"){ /* 페스타가 최저 */ }
+    else if(festaState === "before"){ units[0].note = "D-" + festaDays; }
+    else { units[0].note = "종료"; units[0].p = 27000; }
+
+    // 지금 살 수 있는 가장 싼 채널 (페스타는 기간 전이면 제외)
+    var bestIdx = (festaState === "during") ? 0 : 1;
+    document.getElementById("tRows").innerHTML = units.map(function(u, i){
+      return '<div class="trow' + (i === bestIdx ? " best" : "") + '">' +
+        '<div class="tl2"><b>' + u.n + (u.note ? '<span style="color:#b3a9c6;font-size:9px;margin-left:5px">' + u.note + '</span>' : '') + '</b><small>' + u.d + '</small></div>' +
+        '<div class="tv"><b>' + won(u.p * people) + '</b><small>1인 ' + won(u.p) + '원</small></div>' +
+      '</div>';
+    }).join("");
+
+    var cheap = units[bestIdx];
+    var save = (27000 - cheap.p) * people;
+    var saveEl = document.getElementById("tSave");
+    var txt = people + "명이면 " + josa(cheap.n, "이", "가") + " 현장(27,000원)보다 <b>" + won(save) + "원</b> 더 싸 · 1인당 " + won(cheap.p) + "원";
+    if(festaState === "before"){ txt += " · 12.18부터는 페스타 23,900원"; }
+    saveEl.innerHTML = save > 0 ? txt : "지금은 현장가와 같아. 12.18부터 페스타 23,900원이 열려.";
+  }
+
+  function tplParkPane(){
+    return '' +
+      '<p class="lead">최초 30분 2,400원, 이후 10분당 900원(네이버 기준). 결제액으로 무료 시간을 받아.</p>' +
+      '<div class="field"><label>차량 이용 시간 <b id="pMinLb">120분</b></label>' +
+        '<input type="range" id="pMin" min="30" max="360" step="10" value="120">' +
+        '<div class="quick"><button class="qb" data-min="60">1시간</button><button class="qb on" data-min="120">2시간</button><button class="qb" data-min="180">3시간</button><button class="qb" data-min="240">4시간</button></div>' +
+      '</div>' +
+      '<div class="amts">' +
+        '<div class="afield"><label>테마파크 결제액<span>스파크랜드·필드·펀앤챌린지</span></label>' +
+          '<div class="numbox"><input id="pTheme" type="text" inputmode="numeric" value="20,000"><span>원</span></div>' +
+          '<div class="quick"><button class="qb" data-theme="0">0</button><button class="qb" data-theme="10000">1만</button><button class="qb" data-theme="30000">3만</button><button class="qb" data-theme="60000">6만</button></div>' +
+        '</div>' +
+        '<div class="afield"><label>몰·식당 결제액<span>1~4F 입점 매장</span></label>' +
+          '<div class="numbox"><input id="pMall" type="text" inputmode="numeric" value="30,000"><span>원</span></div>' +
+          '<div class="quick"><button class="qb" data-mall="0">0</button><button class="qb" data-mall="50000">5만</button><button class="qb" data-mall="100000">10만</button></div>' +
+        '</div>' +
+      '</div>' +
+      '<div id="pRes"></div>' +
+      '<p class="pfine">홈페이지 FAQ는 10분당 1,000원으로 적혀 있어 현장과 차이가 있을 수 있어. 출차 전 매표소에서 영수증 확인 후 주차 등록 필수, 짱오락실 결제액은 할인 제외.</p>';
+  }
+
+  function readAmt(el){
+    var d = (el.value || "").replace(/[^\d]/g, "");
+    return d ? parseInt(d, 10) : 0;
+  }
+  function fmtAmt(el){
+    var v = readAmt(el);
+    el.value = v ? v.toLocaleString("ko-KR") : "";
+    return v;
+  }
+
+  function bindPark(){
+    Array.prototype.forEach.call(document.querySelectorAll("#parkTabs .tl"), function(b){
+      b.addEventListener("click", function(){
+        Array.prototype.forEach.call(document.querySelectorAll("#parkTabs .tl"), function(x){ x.classList.remove("on"); });
+        b.classList.add("on");
+        paintPane(b.getAttribute("data-pt"));
+      });
+    });
+    paintPane("ticket");
+  }
+
+  function paintPane(kind){
+    var pane = document.getElementById("parkPane");
+    if(kind === "ticket"){
+      pane.innerHTML = tplTicketPane();
+      document.getElementById("pMinus").addEventListener("click", function(){
+        people = Math.max(1, people - 1);
+        document.getElementById("pPeople").textContent = people;
+        paintTickets();
+      });
+      document.getElementById("pPlus").addEventListener("click", function(){
+        people = Math.min(10, people + 1);
+        document.getElementById("pPeople").textContent = people;
+        paintTickets();
+      });
+      paintTickets();
+    } else {
+      pane.innerHTML = tplParkPane();
+      bindParkCalc();
+    }
+  }
+
+  function bindParkCalc(){
+    var minEl = document.getElementById("pMin");
+    var themeEl = document.getElementById("pTheme");
+    var mallEl = document.getElementById("pMall");
+
+    function syncQuick(){
+      var mins = parseInt(minEl.value, 10);
+      var t = readAmt(themeEl);
+      var m = readAmt(mallEl);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-min]'), function(b){ b.classList.toggle("on", parseInt(b.getAttribute("data-min"),10) === mins); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-theme]'), function(b){ b.classList.toggle("on", parseInt(b.getAttribute("data-theme"),10) === t); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-mall]'), function(b){ b.classList.toggle("on", parseInt(b.getAttribute("data-mall"),10) === m); });
+    }
+
+    function freeByTheme(v){ return v >= 60000 ? 180 : v >= 30000 ? 120 : v >= 10000 ? 60 : 0; }
+    function freeByMall(v){ return v >= 100000 ? 120 : v >= 50000 ? 60 : 0; }
+
+    function calc(){
+      var mins = parseInt(minEl.value, 10) || 0;
+      var theme = readAmt(themeEl);
+      var mall  = readAmt(mallEl);
+      document.getElementById("pMinLb").textContent = mins + "분";
+
+      var tFree = freeByTheme(theme);
+      var mFree = freeByMall(mall);
+      var free = Math.min(180, tFree + mFree);
+      var paid = Math.max(0, mins - free);
+      var blocks = 0, fee = 0;
+      if(paid > 0){
+        blocks = Math.max(0, Math.ceil((paid - 30) / 10));
+        fee = 2400 + blocks * 900;
+      }
+
+      var lines = "";
+      lines += '<div class="pline"><span>이용 시간</span><b>' + mins + '분</b></div>';
+      lines += '<div class="pline free"><span>무료 (테마 ' + tFree + ' + 몰 ' + mFree + ', 최대 3시간)</span><b>−' + free + '분</b></div>';
+      lines += '<div class="pline"><span>과금 시간</span><b>' + paid + '분</b></div>';
+      lines += '<div class="pline"><span>계산</span><b>' +
+        (paid === 0 ? '0원' : '2,400 + 900×' + blocks + ' = ' + won(fee) + '원') + '</b></div>';
+
+      var tips = "";
+      if(free < mins && free < 180){
+        if(tFree < 180){
+          var needT = tFree === 0 ? 10000 : (tFree === 60 ? 30000 : 60000);
+          var putT = Math.max(0, needT - theme);
+          if(putT > 0) tips += '<div class="ptip">테마파크에서 <b>' + won(putT) + '원</b>만 더 쓰면 60분 더 무료</div>';
+        }
+        if(mFree < 120){
+          var needM = mFree === 0 ? 50000 : 100000;
+          var putM = Math.max(0, needM - mall);
+          if(putM > 0) tips += '<div class="ptip">몰·식당에서 <b>' + won(putM) + '원</b>만 더 쓰면 60분 더 무료</div>';
+        }
+        if(tFree + mFree > 180) tips += '<div class="ptip gray">두 할인을 합쳐도 하루 3시간까지만 무료야.</div>';
+      } else if(paid === 0){
+        tips += '<div class="ptip gray">지금 결제액이면 ' + free + '분까지 무료. 그 이상은 초과분부터 과금.</div>';
+      }
+
+      document.getElementById("pRes").innerHTML =
+        '<div class="presult">' +
+          '<div class="lb">예상 주차비</div>' +
+          '<div class="prnum">' + won(fee) + '<small>원</small></div>' +
+          '<div class="meta">' + mins + '분 주차 · ' + (free > 0 ? '무료 ' + free + '분 적용' : '무료 시간 없음') + '</div>' +
+          '<div class="plines">' + lines + '</div>' +
+        '</div>' +
+        (tips ? '<div class="ptips">' + tips + '</div>' : '');
+
+      syncQuick();
+    }
+
+    minEl.addEventListener("input", calc);
+    themeEl.addEventListener("input", function(){ fmtAmt(themeEl); calc(); });
+    mallEl.addEventListener("input", function(){ fmtAmt(mallEl); calc(); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-min]'), function(b){
+      b.addEventListener("click", function(){ minEl.value = b.getAttribute("data-min"); calc(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-theme]'), function(b){
+      b.addEventListener("click", function(){ themeEl.value = Number(b.getAttribute("data-theme")).toLocaleString("ko-KR"); fmtAmt(themeEl); calc(); });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mall]'), function(b){
+      b.addEventListener("click", function(){ mallEl.value = Number(b.getAttribute("data-mall")).toLocaleString("ko-KR"); fmtAmt(mallEl); calc(); });
+    });
+
+    calc();
+  }
+
+  /* ============================================================
+     5. AI 질문 — knowledge.json 기반 규칙 응답
+     ============================================================ */
+  var chatlog = document.getElementById("chatlog");
+  var askForm = document.getElementById("askForm");
+  var askInput = document.getElementById("askInput");
+
+  function bubble(text, mine){
+    var d = document.createElement("div");
+    d.className = "msg " + (mine ? "me" : "bot");
+    d.textContent = text;
+    chatlog.appendChild(d);
+    chatlog.scrollTop = chatlog.scrollHeight;
+  }
+
+  function pickHeight(t){
+    var m = t.match(/(\d{2,3})\s*(cm|센티|센치|센티미터)/i);
+    if(!m) return null;
+    var v = parseInt(m[1], 10);
+    if(v < 60 || v > 200) return null;
+    return v;
+  }
+
+  function heightAnswer(h){
+    var ok = [], guard = [], no = [];
+    RIDES.forEach(function(r){
+      var st = rideState(r, h);
+      if(st.s === "ok") ok.push(r); else if(st.s === "guard") guard.push(r); else no.push(r.n);
+    });
+    var lines = ["키 " + h + "cm면 " + (ok.length + guard.length) + "개 기종 탑승 가능!"];
+    GROUPS.forEach(function(g){
+      var list = ok.concat(guard).filter(function(r){ return r.f === g.k; });
+      if(list.length) lines.push("· " + g.label + ": " + list.map(function(r){ return r.n; }).join(", "));
+    });
+    if(guard.length) lines.push("보호자 동반이면: " + guard.map(function(r){ return r.n; }).join(", "));
+    if(no.length) lines.push("못 타는 " + no.length + "개: " + no.slice(0,6).join(", ") + (no.length > 6 ? " 등" : ""));
+    lines.push("홈의 🎢 스릴·키별 찾기에서 필터로도 볼 수 있어.");
+    return lines.join("\n");
+  }
+
+  function answer(q){
+    var t = q.replace(/\s+/g, " ").trim();
+    var has = function(){ for(var i=0;i<arguments.length;i++){ if(t.indexOf(arguments[i]) >= 0) return true; } return false; };
+
+    var h = pickHeight(t);
+    if(h && !has("층")) return heightAnswer(h);
+
+    // 인생샷 · 포토스팟
+    if(has("인생샷","포토","사진","스팟","명당","찍")){
+      return "포토스팟은 여기야 📸\n" +
+        "· 7F 대관람차 앞 — 지금 Snow Time(12.04~2027.01.03) 눈꽃 연출, 회차 15분 (요일마다 시간 달라 당일 인스타 확인)\n" +
+        "· 5F~7F 포토존 — 크리스마스 스탬프 투어 12.21~25, 5F 접수\n" +
+        "· 9F 루프탑 — 동성로 야경 배경\n" +
+        "· 3F #대키하바라 굿즈샵 — 굿즈 들고 인증샷\n" +
+        "대관람차는 객실 안에 노래방·에어컨 있어서 밤에 타면 야경이 제일 잘 나와.";
+    }
+
+    // 9층 예약
+    if(has("9층","9F","구층","하늘그네","미니바이킹","점핑스타") && has("예약","어디","어떻게","방법","언제","몇시","몇 시","시간")){
+      return "9층은 평일엔 5F 매표소에서 예약하고 올라가야 해.\n" +
+        "· 대상: 미니바이킹 · 점핑스타 · 하늘그네 (9F 루프탑)\n" +
+        "· 평일 14:00~17:00 운영, 5F 통합 매표소에서 예약 → 시간 맞춰 9F로\n" +
+        "· 주말·공휴일은 예약 없이 상시 (미니바이킹·점핑스타 13:00~20:00 / 하늘그네 11:30~20:00)\n" +
+        "· 단품 4,000원, 하늘그네만 5,000원 (자유이용권 포함)\n" +
+        "· 키: 점핑스타 90cm↑ / 미니바이킹 100cm↑ / 하늘그네 120cm↑·90kg↓\n" +
+        "야외라 비·바람에 멈출 수 있어.";
+    }
+
+    // 비
+    if(has("비","우천","날씨","장마","눈")){
+      return "비 오면 5~6층 실내로 가자.\n" +
+        "· 스파크필드(5~6F) 24기종 — 레이저 서바이벌·짚코스터·드롭 슬라이드·VR·키즈존. 단품 불가, 자유이용권 25,500원(네이버)\n" +
+        "· 펀앤챌린지(5F) — 실내 스포츠 리그 23종, 2시간 이내\n" +
+        "· 7F 실내 — VR(UFO)·VR(어드벤쳐) 5,000원, 스핀 범퍼카는 지붕 있음\n" +
+        "· 옥상(7F 디스크'오·트위스트타워, 9F 하늘그네)은 운행 제한, 하늘그네가 제일 먼저 멈춰.";
+    }
+
+    // 주차 무료
+    if(has("주차") && has("무료","할인","공짜","얼마나")){
+      return "결제액으로 무료 주차를 받아.\n" +
+        "· 테마파크(스파크랜드·필드·펀앤챌린지): 1만↑ 60분 / 3만↑ 120분 / 6만↑ 180분\n" +
+        "· 몰·식당(1~4F): 5만↑ 60분 / 10만↑ 120분\n" +
+        "· 둘 합쳐 하루 최대 3시간\n" +
+        "· 짱오락실 결제액은 제외\n" +
+        "· 출차 전 매표소에서 영수증 보여주고 주차 등록 필수\n" +
+        "홈의 💸 계산기에 금액 넣으면 얼마 더 써야 무료인지까지 나와.";
+    }
+    if(has("주차")){
+      return "주차는 지하 1~2층.\n" +
+        "· 최초 30분 2,400원, 이후 10분당 900원 (네이버 기준 · 홈페이지 FAQ는 1,000원)\n" +
+        "· 테마파크 1/3/6만원 → 60/120/180분, 몰 5/10만원 → 60/120분 무료, 합산 최대 3시간\n" +
+        "· 전기차 충전 B1, 장애인 주차구역 B1";
+    }
+
+    // 가격 · 페스타
+    if(has("페스타","23,900","23900")){
+      if(festaState === "during") return "페스타 지금 진행 중이야!\n· 자유이용권 23,900원 (정가 30,000)\n· 올데이패스 A·B·C 33,900 / D 42,900\n· 인스타그램 팔로우 + 5F 매표소·키오스크·온라인 예매\n· 12.27까지";
+      if(festaState === "before") return "2026 스파크 페스타는 12.18~12.27, D-" + festaDays + "이야.\n· 자유이용권 30,000 → 23,900원\n· 올데이패스 A·B·C 60,000 → 33,900 / D 90,000 → 42,900\n· 인스타그램 팔로우 + 5F 매표소·키오스크·온라인 예매\n· 같이 하는 이벤트: 산타의 비밀 선물(12.23~25), 키링 만들기(12.25~26), 스탬프 투어(12.21~25)\n지금 가면 네이버 25,500원이 제일 싸.";
+      return "2026 스파크 페스타는 12.27에 끝났어. 지금은 네이버 예약 25,500원이 제일 싸.";
+    }
+
+    if(has("가격","얼마","요금","티켓","자유이용권","할인","싸","패스","더치")){
+      var tail = festaState === "during"
+        ? "지금은 페스타 기간이라 23,900원이 최저야 (인스타 팔로우 · 5F·키오스크·온라인)."
+        : (festaState === "before"
+          ? "오늘 기준 최저는 네이버 25,500원. " + festaDays + "일 뒤 12.18부터 페스타 23,900원 열려."
+          : "지금 최저는 네이버 25,500원.");
+      return "자유이용권 채널별 가격이야.\n" +
+        "· 5F 매표소 현장 27,000원 (정가 30,000)\n" +
+        "· 네이버 예약 25,500원 (15%, 12.31까지 · 미사용 100% 환불)\n" +
+        "· 2026 스파크 페스타 23,900원 (12.18~12.27 · 인스타 팔로우)\n" +
+        tail + "\n" +
+        "올데이패스 A·B·C 39,000(정가 60,000), D 49,000(정가 90,000).";
+    }
+
+    // 키 · 아이
+    if(has("아이","어린이","애기","아기","키즈","유아","키")){
+      return "아이랑 갈 땐 5F 키즈존부터.\n" +
+        "· 키즈존 8종: 트램플린(80~140) · 회전목마(110 이하) · 정글짐(90↑) · 뱅글이(90 이하) · 뱅뱅이(90↑) · 챌린지(90↑) · 블럭존 · 러닝존(80~120)\n" +
+        "· 키즈존은 단품 불가, 스파크필드 자유이용권 포함\n" +
+        "· 미끄럼방지 양말 필수\n" +
+        "· 9F 미니바이킹 100cm↑(미취학 보호자 동반), 점핑스타 90cm↑ — 평일은 5F 예약제\n" +
+        "키 알려주면 탈 수 있는 것만 골라줄게. 예: \"115cm\"";
+    }
+
+    // 영업시간
+    if(has("영업","몇시","몇 시","시간","문 여","오픈","마감","휴무","쉬는")){
+      return "영업시간 (연중무휴).\n" +
+        "· 평일(월~금) 12:00~21:00 — 대관람차는 22:00까지\n" +
+        "· 주말·공휴일 11:30~22:00\n" +
+        "· 입장 마감은 마감 20분 전\n" +
+        "· 9F 기종은 평일 14:00~17:00 예약제(5F 매표소), 주말 13:00~20:00\n" +
+        "오늘은 " + DAYNAME[day] + "요일이라 " + (isWeekend ? "11:30~22:00" : "12:00~21:00") + " 운영해.";
+    }
+
+    // 스릴
+    if(has("스릴","무서","짜릿","롤러","놀이기구 추천","뭐 타")){
+      return "스릴 라인업이야 ⚡\n" +
+        "· 7F: 디스크'오(120cm↑·6,000원) · 트위스트타워(110cm↑·4,000원) · 스핀 범퍼카(120cm↑·5,000원)\n" +
+        "· 9F: 하늘그네(120cm↑·90kg↓·5,000원) · 점핑스타(90cm↑·4,000원)\n" +
+        "· 5~6F: 짚코스터 · 하이로프 · 퀵플라잇 · 드롭 슬라이드 (자유이용권 포함)\n" +
+        "평일엔 9F가 14:00~17:00 예약제라 5F에서 먼저 예약하고 7F 먼저 도는 게 효율적이야.";
+    }
+
+    // 층
+    if(has("층","몇층","몇 층","어디 있","위치")){
+      return "층 정리해줄게.\n" +
+        "· 1~3F: 세븐일레븐·쉐이크쉑·짱오락실·투썸 / 에잇세컨즈 / SMG·#대키하바라\n" +
+        "· 4F: 바르미 스시샤브·집밥중독·춘칭훠궈\n" +
+        "· 5F: 통합 매표소·스파크필드·펀앤챌린지·키즈존·의무실\n" +
+        "· 6F: 스파크볼(볼링)·스낵바·스파크필드\n" +
+        "· 7F: 대관람차·디스크'오·트위스트타워·스핀 범퍼카\n" +
+        "· 8F: 레드포스PC방·휴게공간\n" +
+        "· 9F: 미니바이킹·점핑스타·하늘그네";
+    }
+
+    if(has("대관람차","관람차")){
+      return "대관람차는 7F, 이 건물 랜드마크야.\n" +
+        "· 1인 9,000원 (36개월 이하 무료) — 네이버 11,000원, 요금표 12,000원\n" +
+        "· 캐빈 최대 4명, 객실 안에 노래방·에어컨\n" +
+        "· 130cm 이상 권장, 130cm 이하는 보호자 동승 시 탑승\n" +
+        "· 평일 12:00~22:00 / 주말·공휴일 11:30~22:00\n" +
+        "· 옥상이라 비·강풍엔 운행 제한";
+    }
+
+    if(has("이벤트","행사","크리스마스","눈꽃","스노우","연말","12월")){
+      return "12월 이벤트 두 개야 (인스타 @sparkland.kr 기준).\n" +
+        "· 2026 스파크 페스타 12.18~12.27 — 인스타 팔로우 할인 자유이용권 23,900원, 올데이패스 A·B·C 33,900 / D 42,900. 산타의 비밀 선물(12.23~25, 영수증 지참, 하루 60개), 키링 만들기(12.25~26 14~16시, 초3 이하 30명), 스탬프 투어(12.21~25)\n" +
+        "· Snow Time 12.04~2027.01.03 — 7F 대관람차 앞 눈꽃 연출, 회차 15분, 요일별 시간 달라 당일 공지 확인\n" +
+        "공식 홈페이지·네이버·카카오엔 12월 공지가 없어서 인스타가 유일한 출처야.";
+    }
+
+    if(has("단체","학교","수학여행","견학","학원")){
+      return "단체는 예약제야.\n· 단체 문의 053-710-0051 / 070-4257-1874\n· 초·중·고 단체체험은 사전예약 필수, 입장시간 조율 가능\n· 단체 식사·간식도 별도 문의\n· 5F 통합 매표소 접수";
+    }
+
+    if(has("환불","취소","양도","재판매")){
+      return "환불 규칙.\n· 네이버 예약(그린티켓)은 언제 취소해도, 이용 못 해도 100% 환불\n· 현장 발권 티켓은 취소·환불 불가\n· 티켓 양도·재판매 불가";
+    }
+
+    if(has("수유","기저귀")){
+      return "수유실은 홈페이지에 위치가 표기돼 있지 않아서 지어내지 않을게.\n1F 고객센터 " + TEL + "에 물어보면 정확해. 참고로 의무실 5F, 휴게공간 8F.";
+    }
+    if(has("유모차","휠체어","엘리베이터")){
+      return "유모차·휠체어 대여는 없어.\n· 장애인 엘리베이터 4호기\n· 장애인 주차구역 B1\n· 화장실은 휠체어 이용 가능";
+    }
+    if(has("화장실")){
+      return "화장실은 각 층에 있고 남·녀 구분돼 있어. 휠체어로 이용할 수 있는 화장실도 있어.";
+    }
+    if(has("물품","보관","짐","락커","캐리어")){
+      return "물품 보관함은 1F·5F·7F에 있어.\n· 5F는 매표소 앞 락커\n· 1F은 게이트 1번 쪽(자전거 보관함·유료 락커)\n· 7F에도 보관함 있음";
+    }
+    if(has("반려","강아지","고양이","애완","펫")){
+      return "반려동물은 예방접종 완료 + 케이지 이용 시에만 출입 가능. 목줄 입장 불가, 맹견 제한.";
+    }
+    if(has("흡연","담배","흡연실")){ return "흡연 공간은 없어. 전 시설 금연이야."; }
+    if(has("전기차","충전")){ return "전기차 충전은 지하 1층(B1). 장애인 전용 주차구역도 B1."; }
+
+    if(has("지하철","버스","오시는","가는 길","주소","찾아")){
+      return "주소는 대구 중구 동성로6길 61 (공평동, 태왕스파크).\n" +
+        "· 1호선 중앙로역 2번 출구 도보 약 10분\n" +
+        "· 2호선 반월당역 10번 출구 도보 약 11분\n" +
+        "· 버스: 2.28기념중앙공원앞 하차 도보 3분 (234·240·309·425·518·650·724·909·939, 급행 1·3·5)\n" +
+        "· 문의 " + TEL;
+    }
+
+    if(has("밥","식당","맛집","먹","음식","점심","저녁","카페")){
+      return "먹을 곳은 4F 식당가.\n· 바르미 스시샤브 · 집밥중독 · 춘칭훠궈 무한리필\n· 1F 쉐이크쉑 · 투썸플레이스 · 세븐일레븐\n· 6F 스낵바(놀이 중간 간식)";
+    }
+
+    if(has("펀앤챌린지")){
+      return "펀앤챌린지(5F)는 스포츠 리그형 실내 시설.\n· 슈팅존·액션존·아케이드존 3개 존, 23종 게임\n· 온라인 가입 후 마이페이지 QR로 입장\n· 이용권 2시간 이내\n· 120cm↑(일부 110cm↑), 미취학 보호자 동반\n· 자유이용권 25,500원(네이버) / 정가 30,000원";
+    }
+    if(has("볼링","스파크볼")){ return "볼링장(스파크볼)은 6F. 같은 층에 스낵바가 있어서 한 게임 하고 간식 먹기 좋아."; }
+    if(has("오락실","짱오락실")){ return "짱오락실은 1F(2·3호점)과 7F에 있어. 주의: 짱오락실 결제액은 주차 무료 할인에서 빠져."; }
+    if(has("문화누리","제로페이","결제")){
+      return "네이버 플레이스엔 제로페이·간편결제·문화누리카드가 결제수단으로 등록돼 있어. 매표소 발권 창구에서 문화누리카드가 되는지, 어떤 상품까지 되는지는 방문 전 " + TEL + "로 확인하는 게 확실해.";
+    }
+    if(has("양말","복장","치마","구두")){
+      return "키즈존은 미끄럼방지 양말 필수.\n짚코스터·하이로프·아트 클라이밍·퀵플라잇·스텝바이스텝은 치마·구두·슬리퍼로 못 타.";
+    }
+    if(has("실내","더워","추워","에어컨","난방")){
+      return "실내는 5~6F. 스파크필드 24기종, 펀앤챌린지 23종, 7F VR까지 다 실내에서 돼. 옥상(7F·9F)만 야외야.";
+    }
+
+    return "그건 내가 가진 자료에 없어서 지어내지 않을게.\n" +
+      "· 1F 고객센터 " + TEL + " (053-230-2011)\n" +
+      "· 카카오톡 채널 '동성로 스파크'\n" +
+      "둘 중 하나로 물어보면 제일 정확해.";
+  }
+
+  var firstAsk = true;
+  function ask(q){
+    if(!q) return;
+    if(firstAsk){
+      firstAsk = false;
+      var intro = document.getElementById("chatIntro");
+      if(intro) intro.style.display = "none";
+    }
+    bubble(q, true);
+    setTimeout(function(){
+      bubble(answer(q), false);
+      chatlog.scrollTop = 0;
+      var card = document.querySelector(".chat");
+      var view = document.getElementById("view");
+      if(card){
+        var br = chatlog.getBoundingClientRect(), vr = view.getBoundingClientRect();
+        if(br.bottom > vr.bottom - 8){
+          card.scrollIntoView({block:"start", behavior:"smooth"});
+        }
+      }
+    }, 150);
+  }
+
+  askForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var v = askInput.value.trim();
+    if(!v) return;
+    askInput.value = "";
+    ask(v);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(c){
+    c.addEventListener("click", function(){ ask(c.getAttribute("data-q")); });
+  });
+
+})();
+</script>
+</body>
+</html>
